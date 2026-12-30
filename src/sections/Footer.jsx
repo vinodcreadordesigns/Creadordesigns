@@ -139,49 +139,8 @@ const scrollToTop = () => {
   }
 };
 
-/* "Creador" aur "Designs" dono ka same style (Bodoni Moda italic) */
-const WORDMARK_STYLE = {
-  fontFamily: "'Bodoni Moda', 'Playfair Display', 'Times New Roman', serif",
-  fontStyle: "italic",
-  fontWeight: 100,
-};
-
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-400";
-
-/* Wordmark: har letter neeche se upar slide hota hai */
-function Wordmark({ reduce }) {
-  const words = ["Creador", "Designs"];
-  let n = 0;
-  const letter = {
-    hidden: { y: "110%" },
-    show: (i) => ({ y: 0, transition: { duration: 0.9, ease: EASE, delay: i * 0.05 } }),
-  };
-  return (
-    <motion.div
-      role="img"
-      aria-label="Creador Designs"
-      initial={reduce ? "show" : "hidden"}
-      whileInView="show"
-      viewport={viewport}
-      className="flex flex-wrap items-center justify-center gap-x-[0.28em] text-[13vw] leading-[1] tracking-tight text-cream sm:text-[11vw] md:text-[9vw]"
-      style={WORDMARK_STYLE}
-    >
-      {words.map((w) => (
-        <span key={w} aria-hidden="true" className="inline-block overflow-hidden px-[0.05em] py-[0.1em]">
-          {w.split("").map((ch) => {
-            const i = n++;
-            return (
-              <motion.span key={i} custom={i} variants={letter} className="inline-block will-change-transform">
-                {ch}
-              </motion.span>
-            );
-          })}
-        </span>
-      ))}
-    </motion.div>
-  );
-}
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f7d52]";
 
 export default function Footer() {
   const reduce = useReducedMotion();
@@ -197,24 +156,18 @@ export default function Footer() {
         hidden: { opacity: 0, y: 22 },
         show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
       };
-  const pop = reduce
-    ? { hidden: { opacity: 1 }, show: { opacity: 1 } }
-    : {
-        hidden: { opacity: 0, scale: 0.6, y: 14 },
-        show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 380, damping: 22 } },
-      };
 
   const linkCls = `w-fit text-cream/70 transition-colors hover:text-cream ${focusRing}`;
 
   return (
     <footer className="overflow-hidden bg-black text-cream">
-      {/* ================= MAIN FOOTER (black background) ================= */}
+      {/* ================= MAIN FOOTER ================= */}
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={viewport}
         transition={{ duration: 0.8, ease: EASE }}
-        className="relative bg-black px-5 pb-12 pt-16 sm:px-6 sm:pb-14 sm:pt-20 md:px-12 md:pb-16 md:pt-24"
+        className="relative px-5 pb-12 pt-16 sm:px-6 sm:pb-14 sm:pt-20 md:px-12 md:pb-16 md:pt-24"
       >
         <CornerBrackets />
 
@@ -247,7 +200,7 @@ export default function Footer() {
                 variants={rise}
                 onSubmit={(e) => e.preventDefault()}
                 aria-label="Subscribe to our newsletter"
-                className="mt-8 flex w-full max-w-md items-center gap-2 rounded-full border border-cream/20 bg-cream/[0.06] p-1.5 pl-4 backdrop-blur-sm transition focus-within:border-lime-400/60 sm:mt-10 sm:gap-3 sm:pl-5"
+                className="mt-8 flex w-full max-w-md items-center gap-2 rounded-full border border-cream/20 bg-cream/[0.06] p-1.5 pl-4 transition focus-within:border-[#2f7d52] sm:mt-10 sm:gap-3 sm:pl-5"
               >
                 <label htmlFor="footer-email" className="sr-only">
                   Email address
@@ -262,14 +215,12 @@ export default function Footer() {
                   placeholder="Enter Your Email"
                   className="min-w-0 flex-1 bg-transparent text-base text-cream placeholder:text-cream/40 focus:outline-none sm:text-sm"
                 />
-                <motion.button
+                <button
                   type="submit"
-                  whileHover={reduce ? undefined : { scale: 1.04 }}
-                  whileTap={reduce ? undefined : { scale: 0.96 }}
-                  className={`flex shrink-0 items-center gap-2 rounded-full bg-lime-400 px-4 py-2.5 text-sm font-semibold text-black transition hover:opacity-90 sm:px-5 ${focusRing}`}
+                  className={`flex shrink-0 items-center gap-2 rounded-full bg-[#15462a] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2f7d52] sm:px-5 ${focusRing}`}
                 >
-                  Subscribe <span aria-hidden>↗</span>
-                </motion.button>
+                  Subscribe <span aria-hidden="true">↗</span>
+                </button>
               </motion.form>
             </div>
 
@@ -285,7 +236,7 @@ export default function Footer() {
                 {NAV.map((n) => (
                   <motion.div key={n.to} variants={rise}>
                     <Link to={n.to} className={`group inline-flex items-center gap-2 ${linkCls}`}>
-                      <span className="h-px w-0 bg-lime-400 transition-all duration-300 group-hover:w-3" aria-hidden="true" />
+                      <span className="h-px w-0 bg-[#2f7d52] transition-all duration-300 group-hover:w-3" aria-hidden="true" />
                       {n.label}
                     </Link>
                   </motion.div>
@@ -322,102 +273,52 @@ export default function Footer() {
         </div>
       </motion.div>
 
-      {/* =====================================================
-          BOTTOM BAR + WORDMARK
-          Slim legal/social row, then a huge wordmark, both on one
-          panel with a lime glow fading into black.
-      ===================================================== */}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={viewport}
-        transition={{ duration: 1, ease: EASE }}
-        className="relative w-full overflow-hidden bg-black"
-        style={{
-          backgroundImage:
-            "radial-gradient(65% 90% at 50% 100%, rgba(190,242,100,0.55) 0%, rgba(163,230,53,0.35) 35%, rgba(0,0,0,0) 75%), linear-gradient(180deg, #000000 0%, #050a02 8%, #10230a 22%, #234a0e 42%, #386f12 62%, #4c9418 82%, #3a7411 100%)",
-        }}
-      >
-        {/* soft pulsing glow */}
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4"
-          style={{ background: "radial-gradient(50% 80% at 50% 100%, rgba(217,249,157,0.35), rgba(0,0,0,0) 70%)" }}
-          animate={reduce ? undefined : { opacity: [0.45, 0.95, 0.45] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        />
-
-        {/* legal + social row */}
-        <motion.div
-          variants={group}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewport}
-          className="relative mx-auto flex w-full max-w-[1600px] flex-col items-center gap-5 border-t border-cream/10 px-5 py-6 text-center sm:px-6 md:flex-row md:justify-between md:gap-4 md:px-12 md:text-left"
-        >
-          <motion.div
-            variants={rise}
-            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-cream/60 md:justify-start"
-          >
-            <span>
-              © {YEAR} {COMPANY.name || "Studio"}. All Rights Reserved
-            </span>
-            <span className="hidden text-cream/25 sm:inline">/</span>
-            <a href="#" className={`transition-colors hover:text-cream ${focusRing}`}>
-              Privacy Policy
-            </a>
-            <span className="text-cream/25">/</span>
-            <a href="#" className={`transition-colors hover:text-cream ${focusRing}`}>
-              Terms of Use
-            </a>
-          </motion.div>
-
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-5">
-            <ul className="flex flex-wrap items-center justify-center gap-2.5" aria-label="Social media">
-              {SOCIALS.map((s) => {
-                const Icon = socialIconFor(s.label);
-                return (
-                  <motion.li key={s.label} variants={pop}>
-                    <motion.a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${COMPANY.name || "Our"} on ${s.label}`}
-                      title={s.label}
-                      whileHover={reduce ? undefined : { y: -4, scale: 1.12 }}
-                      whileTap={reduce ? undefined : { scale: 0.94 }}
-                      className={`flex h-10 w-10 items-center justify-center rounded-md border border-cream/20 bg-black/20 text-cream/75 transition-colors hover:border-lime-400 hover:bg-lime-400/10 hover:text-lime-400 sm:h-9 sm:w-9 ${focusRing}`}
-                    >
-                      <Icon width={16} height={16} />
-                    </motion.a>
-                  </motion.li>
-                );
-              })}
-            </ul>
-
-            <motion.button
-              variants={rise}
-              type="button"
-              onClick={scrollToTop}
-              whileHover={reduce ? undefined : { y: -2 }}
-              className={`group inline-flex items-center gap-2 text-sm text-cream/60 transition-colors hover:text-cream ${focusRing}`}
-            >
-              Back to the top
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-300 group-hover:-translate-y-1"
-              >
-                ↑
-              </span>
-            </motion.button>
-          </div>
-        </motion.div>
-
-        {/* wordmark: "Creador" + "Designs" same style */}
-        <div className="relative flex w-full items-center justify-center overflow-hidden px-3 pb-8 pt-6 text-cream sm:py-10">
-          <Wordmark reduce={reduce} />
+      {/* ================= SIMPLE BOTTOM BAR ================= */}
+      <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center gap-5 border-t border-cream/10 px-5 py-6 text-center sm:px-6 md:flex-row md:justify-between md:gap-4 md:px-12 md:text-left">
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-cream/60 md:justify-start">
+          <span>
+            © {YEAR} {COMPANY.name || "Studio"}. All Rights Reserved
+          </span>
+          <span className="hidden text-cream/25 sm:inline">/</span>
+          <a href="#" className={`transition-colors hover:text-cream ${focusRing}`}>
+            Privacy Policy
+          </a>
+          <span className="text-cream/25">/</span>
+          <a href="#" className={`transition-colors hover:text-cream ${focusRing}`}>
+            Terms of Use
+          </a>
         </div>
-      </motion.div>
+
+        <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-5">
+          <ul className="flex flex-wrap items-center justify-center gap-2.5" aria-label="Social media">
+            {SOCIALS.map((s) => {
+              const Icon = socialIconFor(s.label);
+              return (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${COMPANY.name || "Our"} on ${s.label}`}
+                    title={s.label}
+                    className={`flex h-10 w-10 items-center justify-center rounded-md border border-cream/20 text-cream/75 transition-colors hover:border-[#15462a] hover:bg-[#15462a] hover:text-white sm:h-9 sm:w-9 ${focusRing}`}
+                  >
+                    <Icon width={16} height={16} />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className={`text-sm text-cream/60 transition-colors hover:text-cream ${focusRing}`}
+          >
+            Back to the top <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </div>
     </footer>
   );
 }

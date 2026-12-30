@@ -11,7 +11,7 @@ const TITLE = "Digital Marketing Agency in Pune: SEO, Social & Ads | Creador Des
 const DESC =
   "SEO, social media and performance marketing for product brands and B2B companies. Brand-led strategy from a Pune agency serving all of India.";
 
-// Hero background image: public/images/digital-marketing-hero-bg.jpg (1920x1080, under 300 KB)
+// Hero background image: public/images/digital-marketing-hero.jpg (1920x1080, under 300 KB)
 const HERO_BG = "/images/digital-marketing-hero.jpg";
 const PLANT_IMG = "/images/industrial-plant.jpg"; // grayscale plant photo -> public/images/
 

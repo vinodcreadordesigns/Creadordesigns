@@ -4,13 +4,14 @@ import { CTA } from "../data/content";
 
 /*
   CTA section:
-  - Upar "Let's Talk" auto-scroll marquee (solid white + lime outline, lime arrow circles)
+  - Upar "Let's Talk" auto-scroll marquee (solid white + green outline, green arrow circles)
   - Neeche ek chhota horizontal form (desktop par ek line me, mobile par stack)
   - Marquee par click karne se form ka pehla field focus ho jata hai
   - Gap kam kiya gaya hai, form ka border hata diya gaya hai, height content ke hisaab se hai
 */
 
-const LIME = "#a9d90b";
+const GREEN = "#15462a";       // brand color
+const GREEN_LIGHT = "#2f7d52"; // black background par outline dikhne ke liye
 
 // Basic client-side email sanity check (defense-in-depth only —
 // real validation must also happen on the backend).
@@ -26,12 +27,12 @@ function ArrowCircle() {
   return (
     <span
       className="flex h-[0.72em] w-[0.72em] shrink-0 items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-[360deg]"
-      style={{ backgroundColor: LIME }}
+      style={{ backgroundColor: GREEN }}
     >
       <svg
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#000"
+        stroke="#fff"
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -50,8 +51,8 @@ function Pair() {
       <span className="font-display font-extrabold text-white">Let’s Talk</span>
       <ArrowCircle />
       <span
-        className="font-display font-extrabold text-transparent transition-colors duration-500 group-hover:text-[#a9d90b]"
-        style={{ WebkitTextStroke: `1.5px ${LIME}` }}
+        className="font-display font-extrabold text-transparent transition-colors duration-500 group-hover:text-[#2f7d52]"
+        style={{ WebkitTextStroke: `1.5px ${GREEN_LIGHT}` }}
       >
         Let’s Talk
       </span>
@@ -155,7 +156,7 @@ export default function Cta({ onContact }) {
   const errorList = [...Object.values(fieldErrors).filter(Boolean), formError].filter(Boolean);
 
   const fieldBase =
-    "h-12 w-full min-w-0 rounded-none border-0 border-b border-white/30 bg-transparent px-2 text-sm text-white outline-none transition placeholder:text-white/50 focus:border-[#a9d90b] sm:text-base";
+    "h-12 w-full min-w-0 rounded-none border-0 border-b border-white/30 bg-transparent px-2 text-sm text-white outline-none transition placeholder:text-white/50 focus:border-[#2f7d52] sm:text-base";
 
   return (
     <section
@@ -281,8 +282,8 @@ export default function Cta({ onContact }) {
               whileHover={!isSubmitting ? { scale: 1.03 } : {}}
               whileTap={!isSubmitting ? { scale: 0.97 } : {}}
               transition={{ type: "spring", stiffness: 400, damping: 18 }}
-              className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-black disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
-              style={{ backgroundColor: LIME }}
+              className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-white ring-1 ring-white/20 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+              style={{ backgroundColor: GREEN }}
             >
               {isSubmitting ? "Sending…" : "Send Message"}
               <svg

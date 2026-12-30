@@ -59,7 +59,7 @@ export const PROJECTS = [
     tags: ["Product Design", "Packaging"],
     year: "2026",
     link: "/projects/verve-packaging",
-    image: "/work/verve-packaging-main.jpg",
+    image: "/work/verve-packaging-main.png",
     secondaryImage: "/work/verve-packaging-side.jpg",
     alt: "Verve Packaging product design preview",
     description:

@@ -108,12 +108,11 @@ const STYLES = `
   .nav-reset { list-style: none; margin: 0; padding: 0; }
   .nav-header { will-change: transform, opacity; }
 
-  /* white pill that holds the links + buttons (phones: only the Menu button inside) */
+  /* white pill that holds the links (phones: only the Menu button inside) */
   .nav-pill { gap: 6px; padding: 6px; }
 
   .nav-pill-btn:focus-visible,
-  .nav-pill-brand:focus-visible,
-  .nav-dots-btn:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; }
+  .nav-pill-brand:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; }
 
   /* wordmark shown inside menus */
   .wordmark {
@@ -274,67 +273,12 @@ const STYLES = `
   .msv:hover .msv-go, .msv:focus-visible .msv-go { background: ${LIME}; color: #0a0a0a; border-color: ${LIME}; }
   .msv:focus-visible { outline: 2px solid ${LIME}; outline-offset: 2px; border-radius: 12px; }
 
-  /* dots button: DESKTOP ONLY (on phones the Menu button holds everything) */
-  .nav-dots-btn {
-    height: 46px; width: 46px; flex-shrink: 0; border-radius: 50%; background: #0a0a0a; border: none;
-    display: none; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
-    transition: transform .25s ease;
-  }
-  .nav-dots-btn:hover { transform: scale(1.06); }
-  .dots-grid { display: grid; grid-template-columns: repeat(3, 4px); gap: 4px; }
-  .dots-grid i {
-    height: 4px; width: 4px; border-radius: 50%; background: #fff;
-    transition: background .2s ease, transform .35s cubic-bezier(0.22,1,0.36,1);
-  }
-  .nav-dots-btn:hover .dots-grid i, .nav-dots-btn:focus-visible .dots-grid i { background: ${LIME}; transform: scale(1.35); }
-  .nav-dots-btn:hover .dots-grid i:nth-child(2n) { transition-delay: .04s; }
-  .nav-dots-btn:hover .dots-grid i:nth-child(3n) { transition-delay: .08s; }
-
   /* the single Menu button (phones + tablets) */
   .nav-menu-btn {
     display: flex; align-items: center; gap: 12px; background: #0a0a0a; color: #fff; border: none;
     border-radius: 999px; padding: 12px 18px; min-height: 48px; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
   .nav-menu-label { font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 500; }
-
-  /* ── side panel (desktop) ── */
-  .sp-backdrop { background: rgba(10,10,10,0.6); }
-  .sp-panel { will-change: transform; overscroll-behavior: contain; }
-  .sp-social {
-    display: flex; align-items: center; gap: 16px; padding: 12px 0; text-decoration: none; color: #0a0a0a;
-    font-family: 'Inter', system-ui, sans-serif; font-size: 17px; font-weight: 600; position: relative;
-  }
-  .sp-social-ic {
-    height: 44px; width: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(10,10,10,0.14);
-    display: grid; place-items: center;
-    transition: background .25s ease, color .25s ease, border-color .25s ease, transform .35s cubic-bezier(0.22,1,0.36,1);
-  }
-  .sp-social:hover .sp-social-ic, .sp-social:focus-visible .sp-social-ic {
-    background: #0a0a0a; color: ${LIME}; border-color: #0a0a0a; transform: scale(1.08) rotate(-6deg);
-  }
-  .sp-social:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 4px; border-radius: 12px; }
-  .sp-social-arrow { margin-left: auto; opacity: 0; transform: translate(-8px, 8px); transition: opacity .25s ease, transform .3s ease; font-size: 18px; }
-  .sp-social:hover .sp-social-arrow, .sp-social:focus-visible .sp-social-arrow { opacity: 1; transform: none; }
-  .sp-contact-link { color: inherit; text-decoration: none; transition: color .2s ease; }
-  .sp-contact-link:hover { color: #4d7c0f; }
-  .sp-contact-link:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; border-radius: 6px; }
-  .sp-cta {
-    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    background: #0a0a0a; color: #fff; border: none; border-radius: 999px; padding: 8px 8px 8px 28px;
-    font-family: 'Inter', system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer;
-  }
-  .sp-cta-arrow {
-    height: 46px; width: 46px; border-radius: 50%; background: ${LIME}; color: #0a0a0a;
-    display: grid; place-items: center; font-size: 18px; transition: transform .35s cubic-bezier(0.22,1,0.36,1);
-  }
-  .sp-cta:hover .sp-cta-arrow { transform: rotate(45deg); }
-  .sp-cta:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; }
-  .sp-close {
-    height: 44px; width: 44px; border-radius: 50%; border: none; background: #ececea; color: #0a0a0a;
-    display: grid; place-items: center; cursor: pointer; font-size: 24px; line-height: 1; transition: background .2s ease;
-  }
-  .sp-close:hover { background: ${LIME}; }
-  .sp-close:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; }
 
   /* ── tablet menu footer: info on the left, button on the right ── */
   @media (min-width: 768px) {
@@ -348,12 +292,11 @@ const STYLES = `
     .mega-item { padding: 8px 10px 8px 14px; }
     .mega-title { font-size: 13.5px; }
   }
-  /* ── desktop: links + dots icon. The Menu button is hidden ── */
+  /* ── desktop: links only. The Menu button is hidden ── */
   @media (min-width: 1000px) {
-    .nav-pill { padding: 8px 8px 8px 12px; }
+    .nav-pill { padding: 8px 12px; }
     .nav-links { display: flex; }
     .nav-menu-btn { display: none; }
-    .nav-dots-btn { display: grid; }
 
     /* menubar (white pill) goes to the TOP side; the logo stays where it is.
        Tweak margin-top: negative = higher, positive = lower. */
@@ -361,10 +304,6 @@ const STYLES = `
       align-self: flex-start;
       margin-top: 0;
     }
-  }
-  /* ── blur only on desktop GPUs ── */
-  @media (min-width: 1000px) {
-    .sp-backdrop { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   }
   /* ── mobile ── */
   @media (max-width: 640px) {
@@ -380,11 +319,8 @@ const STYLES = `
   @media (max-height: 700px) {
     .mega-preview { min-height: 320px; }
   }
-  @media (max-height: 640px) {
-    .sp-headline { display: none !important; }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .sp-social-ic, .sp-cta-arrow, .menu-cta-arrow, .dots-grid i, .skip-link,
+    .menu-cta-arrow, .skip-link,
     .mega-item, .mega-arrow, .mega-go, .mega-all span { transition: none !important; }
   }
 `;
@@ -604,7 +540,6 @@ function MobileServiceList({ tr, onNavigate }) {
 
 export default function Navbar({ onContact }) {
   const [open, setOpen] = useState(false); // fullscreen menu (phones / tablets): ONE menu with everything
-  const [panel, setPanel] = useState(false); // right side panel (desktop dots icon)
   const [ddOpen, setDdOpen] = useState(false); // desktop services dropdown
   const [mobServices, setMobServices] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -616,11 +551,7 @@ export default function Navbar({ onContact }) {
   const menuBtnRef = useRef(null);
   const menuCloseRef = useRef(null);
   const menuRef = useRef(null);
-  const dotsBtnRef = useRef(null);
-  const panelCloseRef = useRef(null);
-  const panelRef = useRef(null);
   const prevOpen = useRef(false);
-  const prevPanel = useRef(false);
 
   const location = useLocation();
   const reduce = useReducedMotion();
@@ -686,7 +617,6 @@ export default function Navbar({ onContact }) {
   /* ── close everything + show navbar on route change ── */
   useEffect(() => {
     setOpen(false);
-    setPanel(false);
     setDdOpen(false);
     setMobServices(false);
     setHidden(false);
@@ -697,20 +627,16 @@ export default function Navbar({ onContact }) {
     const mq = window.matchMedia(DESKTOP_MQ);
     const onChange = () => {
       if (mq.matches) setOpen(false);
-      else {
-        setPanel(false);
-        setDdOpen(false);
-      }
+      else setDdOpen(false);
     };
     mq.addEventListener?.("change", onChange);
     return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
-  /* ── lock page scroll + Escape while a menu / panel is open ──
+  /* ── lock page scroll + Escape while the menu is open ──
      The scrollbar width is kept as padding so the page and header never "jump" on desktop. */
-  const locked = open || panel;
   useEffect(() => {
-    if (!locked) return;
+    if (!open) return;
     const root = document.documentElement;
     const body = document.body;
     const prevOverflow = body.style.overflow;
@@ -724,10 +650,7 @@ export default function Navbar({ onContact }) {
     }
 
     const onKey = (e) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        setPanel(false);
-      }
+      if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
 
@@ -737,10 +660,9 @@ export default function Navbar({ onContact }) {
       root.style.removeProperty("--sbw");
       window.removeEventListener("keydown", onKey);
     };
-  }, [locked]);
+  }, [open]);
 
   useFocusTrap(menuRef, open);
-  useFocusTrap(panelRef, panel);
 
   /* ── focus management ── */
   useEffect(() => {
@@ -750,14 +672,6 @@ export default function Navbar({ onContact }) {
     prevOpen.current = open;
     return () => clearTimeout(id);
   }, [open]);
-
-  useEffect(() => {
-    let id;
-    if (panel) id = setTimeout(() => panelCloseRef.current?.focus({ preventScroll: true }), 80);
-    else if (prevPanel.current) dotsBtnRef.current?.focus({ preventScroll: true });
-    prevPanel.current = panel;
-    return () => clearTimeout(id);
-  }, [panel]);
 
   /* ── dropdown: outside click / Escape ── */
   useEffect(() => {
@@ -783,12 +697,6 @@ export default function Navbar({ onContact }) {
   const closeDd = useCallback(() => {
     clearTimeout(ddTimer.current);
     ddTimer.current = setTimeout(() => setDdOpen(false), 140);
-  }, []);
-
-  const openPanel = useCallback(() => {
-    setOpen(false);
-    setDdOpen(false);
-    setPanel(true);
   }, []);
 
   const closeMenu = useCallback(() => setOpen(false), []);
@@ -819,7 +727,7 @@ export default function Navbar({ onContact }) {
     return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
   }, []);
 
-  const isHidden = hidden && !open && !panel;
+  const isHidden = hidden && !open;
   const servicesActive = location.pathname.startsWith("/services");
   const telHref = `tel:${(COMPANY.phone || "").replace(/[^\d+]/g, "")}`;
 
@@ -998,24 +906,6 @@ export default function Navbar({ onContact }) {
               <span style={{ display: "block", height: 1.8, width: 20, borderRadius: 2, background: "#fff" }} />
             </span>
           </m.button>
-
-          {/* Dots icon (desktop only): opens the contact / social side panel */}
-          <m.button
-            ref={dotsBtnRef}
-            type="button"
-            className="nav-dots-btn"
-            aria-label="Open contact panel"
-            aria-haspopup="dialog"
-            aria-expanded={panel}
-            onClick={openPanel}
-            whileTap={{ scale: 0.92 }}
-          >
-            <span className="dots-grid" aria-hidden="true">
-              {Array.from({ length: 9 }).map((_, i) => (
-                <i key={i} />
-              ))}
-            </span>
-          </m.button>
         </nav>
       </m.header>
 
@@ -1153,7 +1043,7 @@ export default function Navbar({ onContact }) {
               </ul>
             </nav>
 
-            {/* bottom: socials + contact + Start a Project (all the details of the dots panel live here on mobile) */}
+            {/* bottom: socials + contact + Start a Project */}
             <m.div
               className="menu-foot"
               initial={{ opacity: 0, y: 14 }}
@@ -1197,198 +1087,6 @@ export default function Navbar({ onContact }) {
               </button>
             </m.div>
           </m.div>
-        )}
-      </AnimatePresence>
-
-      {/* ── RIGHT SIDE PANEL (desktop dots icon) ── */}
-      <AnimatePresence>
-        {panel && (
-          <>
-            <m.div
-              key="sp-backdrop"
-              className="sp-backdrop"
-              aria-hidden="true"
-              onClick={() => setPanel(false)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={tr(0.45, "easeOut")}
-              style={{ position: "fixed", inset: 0, zIndex: 70 }}
-            />
-
-            <m.aside
-              key="sp"
-              ref={panelRef}
-              className="sp-panel"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Contact and social links"
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={tr(0.65, EASE_IN_OUT)}
-              style={{
-                position: "fixed",
-                top: 0,
-                right: 0,
-                bottom: 0,
-                zIndex: 71,
-                width: "min(460px, 100vw)",
-                background: "#fafaf8",
-                color: "#0a0a0a",
-                display: "flex",
-                flexDirection: "column",
-                padding: "clamp(20px, 3vh, 30px) clamp(22px, 4vw, 40px)",
-                overflowY: "auto",
-                boxShadow: "-30px 0 80px rgba(0,0,0,0.35)",
-              }}
-            >
-              {/* lime accent edge */}
-              <m.span
-                aria-hidden="true"
-                initial={{ scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                transition={tr(0.8, EASE, 0.35)}
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: 4,
-                  background: LIME,
-                  transformOrigin: "top",
-                }}
-              />
-
-              {/* top: wordmark + close */}
-              <m.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={tr(0.4, EASE, 0.3)}
-                style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}
-              >
-                <Link to="/" className="wordmark" style={{ color: "#0a0a0a" }} onClick={() => setPanel(false)}>
-                  {BRAND}
-                </Link>
-                <m.button
-                  ref={panelCloseRef}
-                  type="button"
-                  className="sp-close"
-                  aria-label="Close panel"
-                  onClick={() => setPanel(false)}
-                  whileHover={{ rotate: 90 }}
-                  whileTap={{ scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  ×
-                </m.button>
-              </m.div>
-
-              {/* headline */}
-              <m.p
-                className="sp-headline"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={tr(0.6, EASE, 0.42)}
-                style={{
-                  margin: "clamp(24px, 6vh, 64px) 0 0",
-                  fontFamily: "'Cormorant Garamond', Georgia, serif",
-                  fontStyle: "italic",
-                  fontWeight: 700,
-                  fontSize: "clamp(32px, 8vw, 48px)",
-                  lineHeight: 1.05,
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                Let's build something people remember.
-              </m.p>
-
-              {/* socials */}
-              <ul
-                className="nav-reset"
-                aria-label="Social media"
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  padding: "clamp(14px, 4vh, 40px) 0",
-                }}
-              >
-                {SOCIALS.map((s, i) => (
-                  <m.li
-                    key={s.label}
-                    initial={{ opacity: 0, x: 40 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={tr(0.55, EASE, 0.5 + i * 0.07)}
-                  >
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sp-social"
-                      aria-label={`${s.label} (opens in a new tab)`}
-                    >
-                      <span className="sp-social-ic">
-                        <Icon name={s.icon} size={19} />
-                      </span>
-                      {s.label}
-                      <span className="sp-social-arrow" aria-hidden="true">↗</span>
-                    </a>
-                  </m.li>
-                ))}
-              </ul>
-
-              {/* bottom: contact + CTA */}
-              <m.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={tr(0.55, EASE, 0.85)}
-                style={{ borderTop: "1px solid rgba(10,10,10,0.12)", paddingTop: 20 }}
-              >
-                <a
-                  href={telHref}
-                  className="sp-contact-link"
-                  style={{
-                    display: "block",
-                    fontFamily: "'Inter', system-ui, sans-serif",
-                    fontSize: "clamp(20px, 5.4vw, 26px)",
-                    fontWeight: 600,
-                    letterSpacing: "-0.01em",
-                  }}
-                >
-                  {COMPANY.phone}
-                </a>
-                <a
-                  href={`mailto:${COMPANY.email}`}
-                  className="sp-contact-link"
-                  style={{
-                    display: "block",
-                    marginTop: 6,
-                    marginBottom: 18,
-                    fontFamily: "'Inter', system-ui, sans-serif",
-                    fontSize: 15,
-                    color: "#6b6b66",
-                    wordBreak: "break-all",
-                  }}
-                >
-                  {COMPANY.email}
-                </a>
-
-                <button
-                  type="button"
-                  className="sp-cta"
-                  onClick={() => {
-                    setPanel(false);
-                    onContact?.();
-                  }}
-                >
-                  Start a Project
-                  <span className="sp-cta-arrow" aria-hidden="true">↗</span>
-                </button>
-              </m.div>
-            </m.aside>
-          </>
         )}
       </AnimatePresence>
     </LazyMotion>

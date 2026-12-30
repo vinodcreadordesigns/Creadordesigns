@@ -157,7 +157,7 @@ function CursorBubble({ x, y, hover, size, text = "View Work" }) {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none absolute left-0 top-0 flex flex-col items-center justify-center gap-1 rounded-full bg-lime-700 text-center text-[13px] font-semibold leading-none text-white shadow-xl will-change-transform"
+      className="pointer-events-none absolute left-0 top-0 flex flex-col items-center justify-center gap-1 rounded-full bg-[#15462a] text-center text-[13px] font-semibold leading-none text-white shadow-xl will-change-transform"
       style={{
         x,
         y,
@@ -189,7 +189,7 @@ function CardLink({ href, label, focusable, canHover }) {
       aria-label={label}
       tabIndex={focusable ? 0 : -1}
       aria-hidden={focusable ? undefined : true}
-      className={`absolute inset-0 z-30 rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-700 ${
+      className={`absolute inset-0 z-30 rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#15462a] ${
         canHover ? "cursor-none" : ""
       }`}
     />
@@ -332,7 +332,7 @@ function MediaCard({
         {touchBadge && !canHover && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-4 left-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-lime-700 px-4 py-2 text-xs font-semibold text-white shadow-lg"
+            className="pointer-events-none absolute bottom-4 left-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#15462a] px-4 py-2 text-xs font-semibold text-white shadow-lg"
           >
             View Work
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -374,7 +374,7 @@ function DescriptionCard({ href, label, description, year, bubbleSize = 88 }) {
       viewport={viewport}
       transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
       whileHover={reduce ? undefined : { y: -4 }}
-      className="group relative flex flex-col justify-center overflow-hidden rounded-3xl bg-lime-700/10 p-6 md:p-7"
+      className="group relative flex flex-col justify-center overflow-hidden rounded-3xl bg-[#15462a]/10 p-6 md:p-7"
     >
       <motion.p
         initial={reduce ? false : { opacity: 0, filter: "blur(8px)" }}
@@ -391,7 +391,7 @@ function DescriptionCard({ href, label, description, year, bubbleSize = 88 }) {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={viewport}
         transition={{ duration: 0.6, delay: 0.7, ease: EASE }}
-        className="mt-4 font-mono text-xs uppercase tracking-widest text-lime-700"
+        className="mt-4 font-mono text-xs uppercase tracking-widest text-[#15462a]"
       >
         {year}
       </motion.time>
@@ -400,7 +400,7 @@ function DescriptionCard({ href, label, description, year, bubbleSize = 88 }) {
       {!canHover && (
         <ArrowUpRight
           aria-hidden="true"
-          className="absolute right-4 top-4 h-5 w-5 text-lime-700"
+          className="absolute right-4 top-4 h-5 w-5 text-[#15462a]"
         />
       )}
 
@@ -486,7 +486,7 @@ export function ProjectBlock({ item, index }) {
             <Link
               to={href}
               aria-label={`Open ${title}`}
-              className="group relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-ink/20 text-ink transition-colors duration-300 hover:border-lime-700 hover:bg-lime-700 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-700 active:scale-95 md:h-14 md:w-14"
+              className="group relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-ink/20 text-ink transition-colors duration-300 hover:border-[#15462a] hover:bg-[#15462a] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#15462a] active:scale-95 md:h-14 md:w-14"
             >
               <ArrowUpRight className="h-5 w-5 transition-transform duration-500 ease-out group-hover:-translate-y-[150%] group-hover:translate-x-[150%] md:h-6 md:w-6" />
               <ArrowUpRight className="absolute h-5 w-5 -translate-x-[150%] translate-y-[150%] transition-transform duration-500 ease-out group-hover:translate-x-0 group-hover:translate-y-0 md:h-6 md:w-6" />
@@ -562,7 +562,7 @@ export function ProjectBlock({ item, index }) {
             focusable={false}
             bubbleSize={92}
             delay={0.12}
-            innerClassName="bg-lime-700"
+            innerClassName="bg-[#15462a]"
             onHoverChange={handleVideoHover}
             className="h-[220px] sm:h-[260px] lg:h-auto lg:min-h-0"
           >
@@ -710,11 +710,11 @@ export default function SelectedWork() {
           <Magnetic strength={0.25}>
             <Link
               to="/projects"
-              className="group relative inline-block overflow-hidden rounded-full bg-ink px-8 py-3.5 text-sm font-semibold text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-700 active:scale-95"
+              className="group relative inline-block overflow-hidden rounded-full bg-ink px-8 py-3.5 text-sm font-semibold text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#15462a] active:scale-95"
             >
               <span
                 aria-hidden="true"
-                className="absolute inset-0 translate-y-full rounded-full bg-lime-700 transition-transform duration-500 ease-out group-hover:translate-y-0"
+                className="absolute inset-0 translate-y-full rounded-full bg-[#15462a] transition-transform duration-500 ease-out group-hover:translate-y-0"
               />
               <span className="relative z-10 inline-flex items-center gap-2">
                 See All Works

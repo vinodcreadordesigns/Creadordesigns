@@ -9,8 +9,9 @@ import { bundleSaving, formatINR } from "../utils/calculateQuote";
 /* ------------------------------------------------------------------ */
 /*  Theme + editable content                                           */
 /* ------------------------------------------------------------------ */
-const LIME = "#65a30d";
-const LIME_LIGHT = "#a3e635";
+const GREEN = "#15462a";       // brand color
+const GREEN_LIGHT = "#2f7d52"; // black background par glow ke liye
+const GREEN_TINT = "#8fd0a8";  // black background par readable text
 const BLACK = "#0b0b0b";
 
 const TRUST = [
@@ -54,7 +55,7 @@ const PLAN_ICONS = [
 const CheckIcon = ({ featured }) => (
   <span
     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-      featured ? "bg-lime-400 text-black" : "bg-lime-100 text-lime-700"
+      featured ? "bg-[#2f7d52] text-white" : "bg-[#e3f0e8] text-[#15462a]"
     }`}
   >
     <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -97,7 +98,7 @@ function PlanCard({ plan, i, onChoose }) {
   };
 
   return (
-    <div className={featured ? "lg:-my-5" : ""}>
+    <div className={featured ? "lg:-my-2" : ""}>
       <motion.div
         initial={{ opacity: 0, y: 60 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -105,10 +106,10 @@ function PlanCard({ plan, i, onChoose }) {
         transition={{ delay: i * 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         whileHover={{ y: -8 }}
         onMouseMove={onMove}
-        className={`group relative flex h-full flex-col overflow-hidden rounded-[28px] p-8 md:p-9 ${
+        className={`group relative flex h-full flex-col overflow-hidden rounded-3xl p-5 md:p-6 ${
           featured
-            ? "border border-lime-400/30 text-white shadow-[0_30px_70px_-25px_rgba(101,163,13,0.55)]"
-            : "border border-black/10 bg-white text-ink shadow-[0_18px_45px_-28px_rgba(0,0,0,0.25)] transition-[border-color,box-shadow] duration-500 hover:border-lime-500/60 hover:shadow-[0_28px_60px_-28px_rgba(101,163,13,0.45)]"
+            ? "border border-[#2f7d52]/50 text-white shadow-[0_30px_70px_-25px_rgba(21,70,42,0.7)]"
+            : "border border-black/10 bg-white text-ink shadow-[0_18px_45px_-28px_rgba(0,0,0,0.25)] transition-[border-color,box-shadow] duration-500 hover:border-[#15462a]/60 hover:shadow-[0_28px_60px_-28px_rgba(21,70,42,0.45)]"
         }`}
         style={featured ? { background: BLACK } : undefined}
       >
@@ -118,8 +119,8 @@ function PlanCard({ plan, i, onChoose }) {
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{
             background: featured
-              ? "radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(163,230,53,0.18), transparent 65%)"
-              : "radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(163,230,53,0.22), transparent 65%)",
+              ? "radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(47,125,82,0.3), transparent 65%)"
+              : "radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(47,125,82,0.14), transparent 65%)",
           }}
         />
 
@@ -128,8 +129,8 @@ function PlanCard({ plan, i, onChoose }) {
           <>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full opacity-40 blur-3xl"
-              style={{ background: LIME }}
+              className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full opacity-60 blur-3xl"
+              style={{ background: GREEN_LIGHT }}
             />
             <span
               aria-hidden="true"
@@ -147,8 +148,8 @@ function PlanCard({ plan, i, onChoose }) {
         {/* top row: icon + badge */}
         <div className="relative flex items-center justify-between">
           <span
-            className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
-              featured ? "bg-white/10 text-lime-300" : "bg-lime-100 text-lime-700"
+            className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+              featured ? "bg-white/10 text-[#8fd0a8]" : "bg-[#e3f0e8] text-[#15462a]"
             }`}
           >
             {PLAN_ICONS[i % PLAN_ICONS.length]}
@@ -156,8 +157,8 @@ function PlanCard({ plan, i, onChoose }) {
 
           {featured && (
             <span
-              className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-black"
-              style={{ background: `linear-gradient(90deg, ${LIME_LIGHT}, ${LIME})` }}
+              className="flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold text-white"
+              style={{ background: `linear-gradient(90deg, ${GREEN_LIGHT}, ${GREEN})` }}
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9L12 1.8z" />
@@ -167,35 +168,35 @@ function PlanCard({ plan, i, onChoose }) {
           )}
         </div>
 
-        <h3 className="relative mt-6 text-2xl font-bold tracking-tight" style={{ fontFamily: "'Inter','Helvetica Neue',Arial,sans-serif" }}>
+        <h3 className="relative mt-4 text-lg font-bold tracking-tight" style={{ fontFamily: "'Inter','Helvetica Neue',Arial,sans-serif" }}>
           {plan.name}
         </h3>
-        <p className={`relative mt-2 text-[15px] leading-relaxed ${featured ? "text-white/60" : "text-neutral-500"}`}>
+        <p className={`relative mt-1 text-[13px] leading-snug ${featured ? "text-white/60" : "text-neutral-500"}`}>
           {plan.desc}
         </p>
 
         {/* price */}
-        <div className="relative mt-7 flex items-end gap-1.5">
+        <div className="relative mt-4 flex items-end gap-1.5">
           {cur && (
-            <span className={`pb-2 text-2xl font-semibold ${featured ? "text-lime-300" : "text-lime-700"}`}>{cur}</span>
+            <span className={`pb-1 text-lg font-semibold ${featured ? "text-[#8fd0a8]" : "text-[#15462a]"}`}>{cur}</span>
           )}
           <span
-            className="text-[3.4rem] font-extrabold leading-none tracking-tight md:text-6xl"
+            className="text-4xl font-extrabold leading-none tracking-tight"
             style={{ fontFamily: "'Inter','Helvetica Neue',Arial,sans-serif" }}
           >
             {amount}
           </span>
-          <span className={`pb-1.5 text-sm ${featured ? "text-white/50" : "text-neutral-400"}`}>{plan.period}</span>
+          <span className={`pb-0.5 text-xs ${featured ? "text-white/50" : "text-neutral-400"}`}>{plan.period}</span>
         </div>
 
         {/* divider */}
-        <div className={`relative mt-7 h-px w-full ${featured ? "bg-white/15" : "bg-black/10"}`} />
+        <div className={`relative mt-4 h-px w-full ${featured ? "bg-white/15" : "bg-black/10"}`} />
 
-        <p className={`relative mt-6 text-xs font-semibold uppercase tracking-[0.16em] ${featured ? "text-white/50" : "text-neutral-400"}`}>
+        <p className={`relative mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] ${featured ? "text-white/50" : "text-neutral-400"}`}>
           What’s included
         </p>
 
-        <ul className="relative mt-4 flex flex-1 flex-col gap-3.5">
+        <ul className="relative mt-3 flex flex-1 flex-col gap-2">
           {plan.features.map((f, fi) => (
             <motion.li
               key={f}
@@ -203,7 +204,7 @@ function PlanCard({ plan, i, onChoose }) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={viewport}
               transition={{ delay: i * 0.12 + 0.3 + fi * 0.05, duration: 0.4 }}
-              className="flex items-start gap-3 text-[15px]"
+              className="flex items-start gap-2.5 text-[13px]"
             >
               <CheckIcon featured={featured} />
               <span className={featured ? "text-white/85" : "text-neutral-700"}>{f}</span>
@@ -216,13 +217,13 @@ function PlanCard({ plan, i, onChoose }) {
           type="button"
           onClick={onChoose}
           whileTap={{ scale: 0.98 }}
-          className={`relative mt-9 flex w-full items-center justify-between rounded-full py-2 pl-6 pr-2 text-[15px] font-semibold transition-all duration-500 ${
-            featured ? "text-black hover:brightness-105" : "bg-black text-white hover:bg-lime-700"
+          className={`relative mt-5 flex w-full items-center justify-between rounded-full py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-white transition-all duration-500 ${
+            featured ? "hover:brightness-110" : "bg-black hover:bg-[#15462a]"
           }`}
-          style={featured ? { background: `linear-gradient(90deg, ${LIME_LIGHT} 0%, ${LIME} 100%)` } : undefined}
+          style={featured ? { background: `linear-gradient(90deg, ${GREEN_LIGHT} 0%, ${GREEN} 100%)` } : undefined}
         >
           Choose {plan.name}
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:translate-x-0.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:translate-x-0.5">
             <ArrowIcon />
           </span>
         </motion.button>
@@ -243,7 +244,7 @@ export default function Pricing() {
   const head = words.join(" ");
 
   return (
-    <section id="pricing" className="relative overflow-hidden bg-white px-6 py-24 md:px-12 md:py-32">
+    <section id="pricing" className="relative overflow-hidden bg-white px-6 py-8 md:px-12 md:py-10">
       {/* very faint dotted pattern, top only (page stays pure white) */}
       <div
         aria-hidden="true"
@@ -267,7 +268,7 @@ export default function Pricing() {
             className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-2 pr-4 text-sm font-medium text-ink"
             style={{ boxShadow: "0 2px 14px rgba(0,0,0,0.08)", fontFamily: "'Inter', Arial, sans-serif" }}
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ background: LIME }}>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ background: GREEN }}>
               <span className="h-1.5 w-1.5 rounded-full bg-white" />
             </span>
             {PRICING.label}
@@ -282,7 +283,7 @@ export default function Pricing() {
             style={{ fontFamily: "'Inter','Helvetica Neue',Arial,sans-serif" }}
           >
             {head}{head ? " " : ""}
-            <span style={{ fontFamily: "'Playfair Display','Times New Roman',serif", fontStyle: "italic", fontWeight: 400 }}>
+            <span style={{ fontFamily: "'Playfair Display','Times New Roman',serif", fontStyle: "italic", fontWeight: 400, color: GREEN }}>
               {last}
             </span>
           </motion.h2>
@@ -300,7 +301,7 @@ export default function Pricing() {
         </div>
 
         {/* ---- Plan cards (bundles) ---- */}
-        <div className="mt-16 grid items-stretch gap-6 md:mt-20 lg:grid-cols-3 lg:gap-8">
+        <div className="mx-auto mt-10 grid max-w-[1100px] items-stretch gap-5 md:mt-12 lg:grid-cols-3">
           {HOME_PLANS.map((plan, i) => (
             <PlanCard
               key={plan.name}
@@ -321,7 +322,7 @@ export default function Pricing() {
         >
           {TRUST.map((t, i) => (
             <div key={t.title} className="flex items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lime-100 text-lime-700">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e3f0e8] text-[#15462a]">
                 <TrustIcon i={i} />
               </span>
               <div style={{ fontFamily: "'Inter', Arial, sans-serif" }}>
@@ -343,14 +344,14 @@ export default function Pricing() {
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -left-16 -top-24 h-64 w-64 rounded-full opacity-30 blur-3xl"
-            style={{ background: LIME }}
+            className="pointer-events-none absolute -left-16 -top-24 h-64 w-64 rounded-full opacity-60 blur-3xl"
+            style={{ background: GREEN_LIGHT }}
           />
           <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div style={{ fontFamily: "'Inter', Arial, sans-serif" }}>
               <h3 className="text-2xl font-bold text-white md:text-3xl">
                 Need something{" "}
-                <span style={{ fontFamily: "'Playfair Display','Times New Roman',serif", fontStyle: "italic", fontWeight: 400, color: LIME_LIGHT }}>
+                <span style={{ fontFamily: "'Playfair Display','Times New Roman',serif", fontStyle: "italic", fontWeight: 400, color: GREEN_TINT }}>
                   custom?
                 </span>
               </h3>
@@ -362,8 +363,8 @@ export default function Pricing() {
             <div className="flex flex-wrap items-center gap-5">
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-[15px] font-semibold text-black transition-transform duration-300 hover:scale-[1.03]"
-                style={{ background: `linear-gradient(90deg, ${LIME_LIGHT} 0%, ${LIME} 100%)`, fontFamily: "'Inter', Arial, sans-serif" }}
+                className="group inline-flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-[15px] font-semibold text-white ring-1 ring-white/20 transition-transform duration-300 hover:scale-[1.03]"
+                style={{ background: `linear-gradient(90deg, ${GREEN_LIGHT} 0%, ${GREEN} 100%)`, fontFamily: "'Inter', Arial, sans-serif" }}
               >
                 Get a custom quote
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:translate-x-0.5">

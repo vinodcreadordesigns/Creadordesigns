@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 
 import useLenis from "./hooks/useLenis";
@@ -34,6 +34,14 @@ export default function App() {
   const [loading, setLoading] = useState(true); // initial preloader
   const [contactOpen, setContactOpen] = useState(false);
   const [cookiesOpen, setCookiesOpen] = useState(false);
+
+  // RouteLoader sirf tab mount hoga jab user pehli baar kisi dusre page par jaye.
+  // Isse site khulte hi Preloader ke baad RouteLoader dobara nahi chalega.
+  const firstPath = useRef(location.pathname);
+  const [navigated, setNavigated] = useState(false);
+  useEffect(() => {
+    if (location.pathname !== firstPath.current) setNavigated(true);
+  }, [location.pathname]);
 
   const openContact = () => setContactOpen(true);
 
@@ -72,8 +80,8 @@ export default function App() {
           kyunki exit ab Preloader ke andar CSS se hota hai */}
       {loading && <Preloader onDone={onPreloaderDone} />}
 
-      {/* RouteLoader preloader ke time na dikhe */}
-      {!loading && <RouteLoader />}
+      {/* RouteLoader: preloader ke time aur pehli load par nahi dikhega */}
+      {!loading && navigated && <RouteLoader />}
 
       {/* Site HAMESHA render: curtain uthte hi seedha ready site dikhegi */}
       <Navbar onContact={openContact} />

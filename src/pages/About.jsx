@@ -1,1097 +1,346 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
 import { ABOUT_PAGE, ABOUT } from "../data/content";
 import { RevealText, SectionLabel, Counter } from "../components/UI";
 import { fadeUp, viewport } from "../components/motion";
 
-// Local CEO portrait. This file lives in the /public folder
-// (public/team/ceo.png), so it's referenced by path rather than
-// imported as a module — Vite/CRA serve /public assets from the
-// site root, so "public/team/ceo.png" becomes "/team/ceo.png".
-const ceoPortrait = "/team/ceo.png";
-
+const SITE = "https://creadordesigns.com";
+const URL = `${SITE}/about/`;
+const CEO_IMG = "/team/ceo.png";
 const EASE = [0.22, 1, 0.36, 1];
 
-/* =========================================================
-   SOCIAL ICONS
-   lucide-react dropped brand/logo icons in v1, so these are
-   small local inline-SVG replacements — no extra dependency.
-========================================================= */
+/* ================= SEO ================= */
 
-const LinkedinIcon = ({ size = 16, ...props }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-    {...props}
-  >
-    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z" />
-  </svg>
-);
+const SEO = {
+  title: "About Creador Designs | Creative Agency in Chinchwad, Pune",
+  description:
+    "Meet Creador Designs, a Pune creative agency founded by Shubham Pande, helping brands grow through thoughtful design.",
+  image: `${SITE}/logo.png`,
+};
 
-const InstagramIcon = ({ size = 16, ...props }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    {...props}
-  >
-    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-  </svg>
-);
-
-const FacebookIcon = ({ size = 16, ...props }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-    {...props}
-  >
-    <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14C16.5 4.1 15.5 4 14.35 4 11.9 4 10.23 5.49 10.23 8.23v2.37H7.5v3.2h2.73V22h3.27z" />
-  </svg>
-);
-
-/* =========================================================
-   GOOGLE "G" ICON
-   Small local inline-SVG in Google's brand colors, used only
-   as a functional attribution mark on the reviews widget.
-========================================================= */
-
-const GoogleGIcon = ({ size = 18, ...props }) => (
-  <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" {...props}>
-    <path
-      fill="#4285F4"
-      d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"
-    />
-    <path
-      fill="#34A853"
-      d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"
-    />
-    <path
-      fill="#FBBC05"
-      d="M11.69 28.18A13.98 13.98 0 0 1 10.9 24c0-1.45.25-2.86.7-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"
-    />
-    <path
-      fill="#EA4335"
-      d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"
-    />
-  </svg>
-);
-
-const HERO_VIDEO_FALLBACK = "/videos/mera-clip3.mp4";
-
-/* =========================================================
-   ANIMATION VARIANTS
-========================================================= */
-
-const staggerContainer = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.05,
+const SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE}/#organization`,
+      name: "Creador Designs",
+      url: `${SITE}/`,
+      logo: `${SITE}/logo.png`,
+      image: SEO.image,
+      email: "contact@creadordesigns.com",
+      telephone: ["+91 93250 26968", "+91 83299 13973"],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Sr No 289, Shree Radha, 1st Floor, Ganesh Colony, Keshav Nagar",
+        addressLocality: "Chinchwad, Pune",
+        addressRegion: "Maharashtra",
+        addressCountry: "IN",
+      },
+      founder: { "@id": `${URL}#founder` },
     },
-  },
-};
-
-const gridItem = {
-  hidden: {
-    opacity: 0,
-    y: 32,
-  },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: EASE,
+    {
+      "@type": "Person",
+      "@id": `${URL}#founder`,
+      name: "Shubham Pande",
+      jobTitle: "Founder & CEO",
+      image: `${SITE}${CEO_IMG}`,
+      worksFor: { "@id": `${SITE}/#organization` },
     },
-  },
-};
-
-const fadeScale = {
-  hidden: {
-    opacity: 0,
-    scale: 1.04,
-  },
-  show: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.9,
-      ease: EASE,
+    {
+      "@type": "AboutPage",
+      "@id": `${URL}#webpage`,
+      url: URL,
+      name: SEO.title,
+      description: SEO.description,
+      inLanguage: "en-IN",
+      about: { "@id": `${SITE}/#organization` },
     },
-  },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "About Us", item: URL },
+      ],
+    },
+  ],
 };
 
-/* =========================================================
-   HERO LETTER ANIMATION
-========================================================= */
+/* ================= CONTENT ================= */
 
-const HeroLetterText = ({ text, className = "" }) => {
-  const letters = text.split("");
+const HIGHLIGHTS = ["Strategy first", "One creative partner", "Built for real use"];
 
-  return (
-    <motion.h1 className={className}>
-      {letters.map((letter, index) => (
-        <motion.span
-          key={`${letter}-${index}`}
-          className="inline-block"
-          initial={{
-            scale: 1,
-            opacity: 0.8,
-          }}
-          animate={{
-            scale: [1, 1.35, 1],
-            opacity: [0.8, 1, 1],
-          }}
-          transition={{
-            duration: 0.7,
-            delay: index * 0.09,
-            ease: "easeInOut",
-          }}
-        >
-          {letter === " " ? "\u00A0" : letter}
-        </motion.span>
-      ))}
-    </motion.h1>
-  );
+const TAPE = ["LOGO & BRANDING", "PACKAGING DESIGN", "WEBSITE DEVELOPMENT", "DIGITAL MARKETING", "COMPANY PROFILE"];
+
+const SERVICES = [
+  { name: "Logo & Branding", text: "Logos, brand identity and guidelines.", href: "/logo-branding/" },
+  { name: "Packaging Design", text: "Packaging that stands out on the shelf.", href: "/packaging-design/" },
+  { name: "Website Development", text: "Fast, modern, responsive websites.", href: "/website-development/" },
+  { name: "Digital Marketing", text: "Grow your reach, leads and sales.", href: "/digital-marketing/" },
+  { name: "Company Profile", text: "Professional profiles that build trust.", href: "/company-profile-design/" },
+  { name: "Marketing Materials", text: "Print and digital materials for your brand.", href: "/marketing-materials/" },
+];
+
+const WHY = [
+  { title: "One creative partner", text: "Your brand stays consistent from logo to launch." },
+  { title: "Business-first design", text: "Every decision starts with your audience and goals." },
+  { title: "Practical output", text: "Files are prepared for print, production and screens." },
+  { title: "Long-term thinking", text: "We grow when our clients grow." },
+];
+
+const VALUES = [
+  { title: "Originality", text: "Work made for your brand, so it stands apart." },
+  { title: "Honest communication", text: "Clear answers about scope, progress and what will work." },
+  { title: "Attention to detail", text: "Files checked and prepared for print, production and screens." },
+  { title: "Shared growth", text: "Our growth is tied to the growth of our clients." },
+];
+
+// Apne real profile links daalo. Khali link wala icon nahi dikhega.
+const SOCIALS = [
+  { label: "LinkedIn", href: "" },
+  { label: "Instagram", href: "" },
+  { label: "Facebook", href: "" },
+];
+
+/* ================= HELPERS ================= */
+
+const reveal = {
+  variants: fadeUp,
+  initial: "hidden",
+  whileInView: "show",
+  viewport,
 };
 
-/* =========================================================
-   TAPE DATA
-========================================================= */
+const H2 = "font-display text-3xl font-bold tracking-tightest sm:text-4xl md:text-6xl";
+const WRAP = "mx-auto max-w-[1600px]";
+const PAD = "px-5 py-12 sm:px-6 md:px-12 md:py-24";
+const BTN = "inline-flex items-center justify-center rounded-full px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.1em] transition-colors hover:bg-[#15462a] hover:text-white";
 
-const tapeItems = [
-  "CREATIVE DESIGN",
-  "YOUR TEXT HERE",
-  "DIGITAL EXPERIENCE",
-  "YOUR TEXT HERE",
-  "CREATIVE STUDIO",
-];
-
-const serviceItems = [
-  "GRAPHIC DESIGN",
-  "LOGO",
-  "WEBSITE",
-  "DIGITAL MARKETING",
-  "BRANDING",
-  "UI/UX DESIGN",
-];
-
-/* =========================================================
-   GOOGLE REVIEWS DATA
-   Swap in your real reviews (and, ideally, pull these live
-   from the Google Places API instead of hardcoding them).
-========================================================= */
-
-const REVIEWER_COLORS = ["#F28B82", "#FBBC04", "#34A853", "#4285F4", "#AF5CF7"];
-
-const googleReviews = [
-  {
-    name: "Priya Sharma",
-    initial: "P",
-    rating: 5,
-    date: "2 weeks ago",
-    reviewCount: "14 reviews",
-    text: "Incredible attention to detail from brief to final delivery. The team understood our brand instantly and the website they built has already lifted our conversions.",
-  },
-  {
-    name: "Arjun Mehta",
-    initial: "A",
-    rating: 5,
-    date: "1 month ago",
-    reviewCount: "6 reviews",
-    text: "Best design studio we've worked with. Fast turnarounds, clear communication, and the branding work genuinely stands out from anything our competitors have.",
-  },
-  {
-    name: "Sara Patel",
-    initial: "S",
-    rating: 4,
-    date: "1 month ago",
-    reviewCount: "22 reviews",
-    text: "Great creative instincts and very responsive throughout the project. Would have liked a bit more flexibility on timelines, but the end result made up for it.",
-  },
-  {
-    name: "Rohan Desai",
-    initial: "R",
-    rating: 5,
-    date: "2 months ago",
-    reviewCount: "9 reviews",
-    text: "They rebuilt our entire digital presence — logo, site, and marketing collateral — in under six weeks. Professional team that actually listens.",
-  },
-  {
-    name: "Neha Kulkarni",
-    initial: "N",
-    rating: 5,
-    date: "3 months ago",
-    reviewCount: "31 reviews",
-    text: "From the first call it was clear this team cares about outcomes, not just aesthetics. Our new UI/UX has cut support tickets in half.",
-  },
-];
-
-/* =========================================================
-   REVIEW CAROUSEL HELPERS
-   Builds keyframes for a horizontal track that advances one
-   card at a time, pausing briefly at each stop, then looping
-   forever. The reviews array is duplicated so the loop point
-   is invisible.
-========================================================= */
-
-const REVIEW_CARD_WIDTH = 300; // px — narrower so 2+ cards peek on mobile screens
-const REVIEW_CARD_GAP = 16; // px, matches Tailwind gap-4
-const REVIEW_STEP = REVIEW_CARD_WIDTH + REVIEW_CARD_GAP;
-
-function buildStepKeyframes(steps, stepSize, pauseTime = 1, moveTime = 0.6) {
-  const values = [0];
-  const times = [0];
-  const total = steps * (pauseTime + moveTime);
-  let elapsed = 0;
-
-  for (let i = 1; i <= steps; i++) {
-    // hold at the current position
-    elapsed += pauseTime;
-    values.push(values[values.length - 1]);
-    times.push(elapsed / total);
-
-    // slide to the next card
-    elapsed += moveTime;
-    values.push(-(stepSize * i));
-    times.push(elapsed / total);
-  }
-
-  return { values, times, duration: total };
-}
-
-/* =========================================================
-   WHY CREADOR DATA
-========================================================= */
-
-const whyItems = [
-  {
-    title: "Strategy first",
-    description:
-      "Every deliverable is grounded in a clear read of the brand, audience, and goal before a single pixel gets placed.",
-  },
-  {
-    title: "Senior hands only",
-    description:
-      "No hand-offs to juniors mid-project he people who pitch the work are the same people who build it.",
-  },
-  {
-    title: "Built to scale",
-    description:
-      "We ship systems, not one-off screens: components and rules that keep working as your brand grows.",
-  },
-  {
-    title: "Direct feedback loops",
-    description:
-      "Weekly check-ins and async updates mean nothing sits in a black box for weeks at a time.",
-  },
-];
-
-const StarRating = ({ rating, size = 13, delayStep = 0.06 }) => (
-  <div className="flex gap-0.5">
-    {Array.from({ length: 5 }).map((_, i) => (
-      <motion.span
-        key={i}
-        initial={{ scale: 0, opacity: 0 }}
-        whileInView={{ scale: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.6 }}
-        transition={{
-          delay: i * delayStep,
-          duration: 0.35,
-          ease: "backOut",
-        }}
+const Marquee = ({ items, reverse }) => (
+  <div className="overflow-hidden bg-white py-6" aria-hidden="true">
+    <div className="-rotate-2 scale-105 overflow-hidden bg-[#15462a] py-4 shadow-xl">
+      <motion.div
+        className="flex w-max"
+        animate={{ x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
+        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
       >
-        <Star
-          size={size}
-          className={
-            i < rating
-              ? "fill-[#FBBC04] text-[#FBBC04]"
-              : "fill-transparent text-cream/20"
-          }
-        />
-      </motion.span>
+        {[...items, ...items].map((item, i) => (
+          <span key={i} className="whitespace-nowrap px-6 font-display text-sm font-bold uppercase tracking-[0.1em] text-white md:px-10">
+            {item} <span className="pl-6 md:pl-10">✦</span>
+          </span>
+        ))}
+      </motion.div>
+    </div>
+  </div>
+);
+
+const Cards = ({ items, cols }) => (
+  <div className={`grid gap-8 sm:grid-cols-2 ${cols}`}>
+    {items.map((item) => (
+      <motion.div key={item.title} {...reveal} className="border-t border-ink/10 pt-6">
+        <h3 className="font-display text-xl font-semibold text-ink">{item.title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{item.text}</p>
+      </motion.div>
     ))}
   </div>
 );
 
-/* =========================================================
-   INFINITE MARQUEE
-========================================================= */
-
-const TapeStrip = ({
-  children,
-  direction = "left",
-  className = "",
-}) => {
-  return (
-    <div
-      className={`relative w-full overflow-hidden ${className}`}
-      style={{
-        transform: "rotate(-2deg) scale(1.04)",
-      }}
-    >
-      <motion.div
-        className="flex w-max"
-        animate={{
-          x:
-            direction === "left"
-              ? ["0%", "-50%"]
-              : ["-50%", "0%"],
-        }}
-        transition={{
-          duration: 18,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-      >
-        {children}
-      </motion.div>
-    </div>
-  );
-};
-
-/* =========================================================
-   CEO SOCIAL LINKS
-   Yahan apne asli profile URLs daalo. Agar data/content.js me
-   ceo.linkedin / ceo.instagram / ceo.facebook diye hain to wo
-   in default links ko override kar denge.
-========================================================= */
-
-const CEO_SOCIAL_DEFAULTS = {
-  linkedin: "https://www.linkedin.com/in/your-username",
-  instagram: "https://www.instagram.com/your-username",
-  facebook: "https://www.facebook.com/your-username",
-};
-
-/* =========================================================
-   ABOUT PAGE
-========================================================= */
+/* ================= PAGE ================= */
 
 export default function AboutPage() {
-  const { hero, gallery, ceo, team, values } = ABOUT_PAGE;
-
-  const pageTitle = `${hero.heading} | About Us`;
-  const pageDescription = hero.intro;
-
-  const canonicalUrl =
-    typeof window !== "undefined"
-      ? window.location.href
-      : "";
-
-
-
-  // Teeno icons hamesha dikhenge
-  const ceoSocials = [
-    { key: "linkedin", label: "LinkedIn", href: ceo.linkedin || CEO_SOCIAL_DEFAULTS.linkedin, Icon: LinkedinIcon },
-    { key: "instagram", label: "Instagram", href: ceo.instagram || CEO_SOCIAL_DEFAULTS.instagram, Icon: InstagramIcon },
-    { key: "facebook", label: "Facebook", href: ceo.facebook || CEO_SOCIAL_DEFAULTS.facebook, Icon: FacebookIcon },
-  ];
+  const hero = ABOUT_PAGE?.hero ?? {};
+  const team = ABOUT_PAGE?.team ?? [];
+  const quote = ABOUT_PAGE?.ceo?.quote;
+  // "120Cr" jaisa crore wala stat hata diya jata hai
+  const stats = (ABOUT?.stats ?? []).filter(
+    (s) => !/\d\s*\+?\s*cr|crore/i.test(`${s.value}${s.suffix ?? ""} ${s.label}`)
+  );
+  const socials = SOCIALS.filter((s) => s.href);
 
   return (
     <div className="bg-cream">
-      <Helmet>
-        <title>{pageTitle}</title>
+      <Helmet htmlAttributes={{ lang: "en-IN" }}>
+        <title>{SEO.title}</title>
+        <meta name="description" content={SEO.description} />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" href={URL} />
 
-        <meta
-          name="description"
-          content={pageDescription}
-        />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Creador Designs" />
+        <meta property="og:locale" content="en_IN" />
+        <meta property="og:title" content={SEO.title} />
+        <meta property="og:description" content={SEO.description} />
+        <meta property="og:url" content={URL} />
+        <meta property="og:image" content={SEO.image} />
+        <meta property="og:image:alt" content="Creador Designs logo" />
 
-        <link
-          rel="canonical"
-          href={canonicalUrl}
-        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={SEO.title} />
+        <meta name="twitter:description" content={SEO.description} />
+        <meta name="twitter:image" content={SEO.image} />
 
-        {/* Open Graph */}
-        <meta
-          property="og:type"
-          content="website"
-        />
-
-        <meta
-          property="og:title"
-          content={pageTitle}
-        />
-
-        <meta
-          property="og:description"
-          content={pageDescription}
-        />
-
-        <meta
-          property="og:image"
-          content={gallery?.[0]}
-        />
-
-        <meta
-          property="og:url"
-          content={canonicalUrl}
-        />
-
-        {/* Twitter */}
-        <meta
-          name="twitter:card"
-          content="summary_large_image"
-        />
-
-        <meta
-          name="twitter:title"
-          content={pageTitle}
-        />
-
-        <meta
-          name="twitter:description"
-          content={pageDescription}
-        />
-
-        <meta
-          name="twitter:image"
-          content={gallery?.[0]}
-        />
-
-        {/* Structured Data */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "AboutPage",
-            name: pageTitle,
-            description: pageDescription,
-            mainEntity: {
-              "@type": "Organization",
-              employee: team?.map((m) => ({
-                "@type": "Person",
-                name: m.name,
-                jobTitle: m.role,
-                image: m.image,
-              })),
-            },
-          })}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(SCHEMA)}</script>
       </Helmet>
 
-      {/* =====================================================
-          HERO
-      ===================================================== */}
-
-      <section className="relative flex min-h-[70vh] items-center overflow-hidden px-5 sm:px-6 md:min-h-[85vh] md:px-12">
+      {/* HERO */}
+      <section className="relative flex min-h-[85svh] items-center overflow-hidden px-5 py-20 sm:px-8 md:px-12">
         <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
+          autoPlay loop muted playsInline preload="metadata" aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
-          src={hero.video || HERO_VIDEO_FALLBACK}
+          src={hero.video || "/videos/mera-clip3.mp4"}
         />
-
-        {/* White Overlay */}
         <div
           className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse 90% 80% at top right, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.85) 45%, rgba(255,255,255,1) 75%)",
-          }}
+          style={{ backgroundImage: "radial-gradient(ellipse 90% 80% at top right, rgba(255,255,255,.35) 0%, rgba(255,255,255,.85) 45%, #fff 75%)" }}
         />
-
-        <div className="relative z-10 mx-auto w-full max-w-[1600px] py-16 md:py-0">
-          <SectionLabel>
-            {hero.label}
-          </SectionLabel>
-
-          <HeroLetterText
-            text={hero.heading}
-            className="mt-5 max-w-full break-words font-display text-4xl font-thin uppercase leading-[0.95] tracking-tight text-ink sm:text-5xl md:mt-6 md:text-7xl lg:text-8xl xl:text-9xl"
-          />
-
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewport}
-            style={{
-              fontWeight: 100,
-            }}
-            className="mt-6 max-w-full font-display text-base leading-relaxed text-ink sm:text-lg md:mt-8 md:max-w-2xl md:text-2xl lg:text-3xl"
-          >
-            {hero.intro}
+        <div className={`relative z-10 w-full pt-16 sm:pt-24 md:pt-32 ${WRAP}`}>
+          <SectionLabel>About Us</SectionLabel>
+          <motion.h1 {...reveal} className="mt-5 font-display whitespace-nowrap text-[clamp(1rem,5vw,5rem)] font-thin uppercase leading-[0.95] tracking-tight text-ink">
+            Creativity Is in Our DNA
+          </motion.h1>
+          <motion.p {...reveal} className="mt-6 max-w-3xl font-display text-lg leading-relaxed text-ink md:text-2xl">
+            Our journey began in 2016 in Chinchwad, Pune. Founder Shubham Pande saw that agencies often overlooked what customers really needed, and built a team to do things differently.
           </motion.p>
+          <motion.div {...reveal} className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="/contact/" className={`${BTN} bg-black text-white`}>Start Your Project</a>
+            <a href="/projects/" className={`${BTN} border border-ink/30 text-ink`}>View Our Work</a>
+          </motion.div>
+          <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
+            {HIGHLIGHTS.map((h) => (
+              <li key={h} className="text-sm font-medium uppercase tracking-[0.14em] text-ink">
+                <span className="text-[#15462a]" aria-hidden="true">✦ </span>{h}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* =====================================================
-          STRIP 01
-          RIGHT → LEFT
-===================================================== */}
+      <Marquee items={TAPE} />
 
-      <section className="relative z-20 -mt-5 overflow-hidden bg-white py-5 sm:py-7 md:py-9">
-        <TapeStrip
-          direction="left"
-          className="bg-lime-400 py-3 shadow-xl sm:py-5 md:py-6"
-        >
-          {[...tapeItems, ...tapeItems].map(
-            (item, index) => (
-              <div
-                key={`${item}-${index}`}
-                className="flex shrink-0 items-center"
-              >
-                <span className="whitespace-nowrap px-4 font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-black sm:px-8 sm:text-xs md:px-14 md:text-sm">
-                  {item}
-                </span>
-
-                <span className="text-base font-black text-black sm:text-xl md:text-2xl">
-                  ✦
-                </span>
+      {/* STATS (content.js se) */}
+      {stats.length > 0 && (
+        <section className="bg-black">
+          <div className={`grid grid-cols-2 md:grid-cols-4 ${WRAP}`}>
+            {stats.map((s) => (
+              <div key={s.label} className="px-4 py-9 text-center md:py-12">
+                <div className="font-display text-4xl font-thin text-white md:text-7xl">
+                  <Counter to={s.value} suffix={s.suffix} />
+                </div>
+                <p className="mt-3 text-xs uppercase tracking-[0.16em] text-white/60">{s.label}</p>
               </div>
-            )
-          )}
-        </TapeStrip>
-      </section>
-
-      {/* =====================================================
-          STATS
-===================================================== */}
-
-      <section className="relative overflow-hidden bg-black">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewport}
-          className="mx-auto grid max-w-[1600px] grid-cols-2 md:grid-cols-4"
-        >
-          {ABOUT.stats.map((s, index) => (
-            <motion.div
-              key={s.label}
-              variants={gridItem}
-              className={`
-                px-4 py-7 text-center
-                sm:px-5 sm:py-9
-                md:px-8 md:py-12
-                ${index % 2 !== 0 ? "border-l border-white/20" : ""}
-                ${index % 4 === 0 ? "md:border-l-0" : "md:border-l md:border-white/20"}
-              `}
-            >
-              <div className="font-display text-3xl font-thin tracking-tight text-white sm:text-5xl md:text-7xl lg:text-8xl">
-                <Counter
-                  to={s.value}
-                  suffix={s.suffix}
-                />
-              </div>
-
-              <p className="mt-2 font-display text-[9px] font-medium uppercase tracking-[0.16em] text-white/60 sm:mt-3 sm:text-[10px] md:text-xs">
-                {s.label}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
-      </section>
-
-      {/* =====================================================
-          STRIP 02
-          LEFT → RIGHT
-===================================================== */}
-
-      <section className="relative z-20 overflow-hidden bg-white py-5 sm:py-7 md:py-9">
-        <TapeStrip
-          direction="right"
-          className="bg-lime-400 py-3 shadow-xl sm:py-5 md:py-6"
-        >
-          {[...serviceItems, ...serviceItems].map(
-            (item, index) => (
-              <div
-                key={`${item}-${index}`}
-                className="flex shrink-0 items-center"
-              >
-                <span className="text-base font-black text-black sm:text-xl md:text-2xl">
-                  ✦
-                </span>
-
-                <span className="whitespace-nowrap px-4 font-display text-xs font-bold uppercase tracking-[0.08em] text-black sm:px-7 sm:text-sm md:px-12 md:text-lg">
-                  {item}
-                </span>
-
-                <span className="text-lg font-light text-black/40 sm:text-2xl">
-                  /
-                </span>
-              </div>
-            )
-          )}
-        </TapeStrip>
-      </section>
-
-      {/* =====================================================
-          WHY CREADOR
-===================================================== */}
-
-      <section className="bg-white px-5 py-12 sm:px-6 md:px-12 md:py-24">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="grid gap-10 md:grid-cols-2 md:gap-20">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewport}
-              transition={{ duration: 0.7, ease: EASE }}
-            >
-              <SectionLabel>
-                Why Creador
-              </SectionLabel>
-
-              <RevealText
-                text="Design that earns its place, not just its polish"
-                className="mt-4 font-display text-3xl font-bold tracking-tightest text-ink sm:text-4xl md:text-6xl"
-              />
-
-              <p className="mt-6 max-w-lg text-sm text-muted leading-relaxed sm:text-base">
-                We're not interested in decoration for its own sake. Every
-                project starts with a question what does this brand need
-                to say, and to whom before a single pixel gets placed. The
-                result is work that looks considered because it is:
-                grounded in strategy, sharpened by craft, and built to hold
-                up long after launch.
-              </p>
-            </motion.div>
-
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="show"
-              viewport={viewport}
-              className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10"
-            >
-              {whyItems.map((item, i) => (
-                <motion.div
-                  key={item.title}
-                  variants={gridItem}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                  className="border-t border-ink/10 pt-6"
-                >
-                  <span className="font-display text-sm text-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-
-                  <h3 className="mt-3 font-display text-lg font-semibold text-ink sm:text-xl">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm text-muted leading-relaxed">
-                    {item.description}
-                  </p>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          VALUES
-===================================================== */}
-
-      {values?.length > 0 && (
-        <section className="px-5 py-10 sm:px-6 md:px-12 md:py-14">
-          <div className="mx-auto max-w-[1600px]">
-            <SectionLabel>
-              What We Stand For
-            </SectionLabel>
-
-            <RevealText
-              text="The principles that guide every project"
-              className="mt-4 max-w-3xl font-display text-3xl font-bold tracking-tightest text-ink sm:text-4xl md:text-6xl"
-            />
-
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="show"
-              viewport={viewport}
-              className="mt-10 grid gap-x-6 gap-y-8 sm:gap-x-8 sm:gap-y-10 md:mt-12 md:grid-cols-3"
-            >
-              {values.map((v, i) => (
-                <motion.div
-                  key={v.title}
-                  variants={gridItem}
-                  whileHover={{
-                    y: -4,
-                  }}
-                  transition={{
-                    duration: 0.3,
-                    ease: EASE,
-                  }}
-                  className="border-t border-ink/10 pt-6"
-                >
-                  <span className="font-display text-sm text-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-
-                  <h3 className="mt-3 font-display text-xl font-semibold text-ink sm:text-2xl">
-                    {v.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm text-muted leading-relaxed sm:text-base">
-                    {v.description}
-                  </p>
-                </motion.div>
-              ))}
-            </motion.div>
+            ))}
+            <div className="px-4 py-9 text-center md:py-12">
+              <div className="font-display text-4xl font-thin text-white md:text-7xl">DNA</div>
+              <p className="mt-3 text-xs uppercase tracking-[0.16em] text-white/60">Creativity-first agency</p>
+            </div>
           </div>
         </section>
       )}
 
-      {/* =====================================================
-          CEO
-          Black canvas, portrait on the left, quote card on the
-          right with a black → lime gradient (matches the
-          marquee strips). Social icons: LinkedIn, Instagram,
-          Facebook — only rendered when the URL exists in data.
-===================================================== */}
-
-      <section className="relative overflow-hidden bg-black px-5 py-14 sm:px-6 md:px-12 md:py-24">
-        {/* faint ambient glow, echoes the lime accent used across the page */}
-        <motion.div
-          className="pointer-events-none absolute left-1/2 top-1/3 h-[240px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[80px] sm:h-[360px] sm:w-[360px] sm:blur-[100px] md:left-0 md:h-[520px] md:w-[520px] md:-translate-x-40 md:top-1/2"
-          style={{ backgroundColor: "#a3e635" }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 0.2 }}
-          viewport={viewport}
-          transition={{ duration: 1.2, ease: EASE }}
-        />
-
-        <div className="relative mx-auto grid max-w-[1600px] items-center gap-10 md:grid-cols-[0.9fr_1.3fr] md:gap-20">
-          <motion.div
-            variants={fadeScale}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewport}
-            whileHover={{ scale: 1.015 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="relative mx-auto w-full max-w-xs overflow-hidden rounded-2xl sm:max-w-sm md:mx-0 md:max-w-md"
-          >
-            <motion.img
-              src={ceoPortrait}
-              alt={`${ceo.name}, ${ceo.role}`}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[4/5] w-full object-cover"
-              animate={{ y: [0, -10, 0] }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-
-            {/* corner accent that draws in after the image reveals */}
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={viewport}
-              transition={{ delay: 0.5, duration: 0.6, ease: EASE }}
-              style={{ transformOrigin: "left" }}
-              className="absolute bottom-0 left-0 h-1 w-full bg-lime-400"
-            />
+      {/* STORY */}
+      <section className={`bg-white ${PAD}`}>
+        <div className={`grid gap-10 md:grid-cols-2 md:gap-20 ${WRAP}`}>
+          <h2 className={`${H2} text-ink`}>The story behind our mark</h2>
+          <motion.div {...reveal} className="space-y-4 text-base leading-relaxed text-muted md:text-lg">
+            <p>Our logo is inspired by the blackbuck, a graceful Indian antelope. It reflects our founder's love of nature and our aim to create work that is distinctive and memorable.</p>
+            <p>We help startups and growing businesses look credible and get noticed. We believe our growth is tied to the growth of our clients.</p>
           </motion.div>
-
-          <div className="relative overflow-hidden rounded-2xl border border-lime-400/20 p-5 shadow-2xl sm:p-8 md:p-12">
-            <div
-              className="absolute inset-0 -z-10"
-              style={{
-                backgroundImage:
-                  "linear-gradient(135deg, #000000 0%, #0b1405 45%, #14210a 75%, #1f2e0d 100%)",
-              }}
-            />
-
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewport}
-              transition={{ duration: 0.5, ease: EASE }}
-            >
-              <SectionLabel dark>
-                Founder's Note
-              </SectionLabel>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewport}
-              transition={{ delay: 0.12, duration: 0.6, ease: EASE }}
-            >
-              <RevealText
-                text={`"${ceo.quote}"`}
-                className="mt-5 font-display text-lg font-normal italic leading-snug text-cream sm:mt-6 sm:text-2xl md:text-4xl"
-              />
-            </motion.div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewport}
-              transition={{ delay: 0.28, duration: 0.6, ease: EASE }}
-              className="mt-5 max-w-xl text-sm leading-relaxed text-cream/60 sm:mt-6 sm:text-base"
-            >
-              {ceo.bio ||
-                `${ceo.name} has spent over a decade building brands and digital products, turning a two-person studio into a team trusted by category-leading clients. ${
-                  ceo.name?.split(" ")[0] || "They"
-                } still reviews every project personally — design, for this studio, is never just a finishing touch.`}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewport}
-              transition={{ delay: 0.4, duration: 0.5, ease: EASE }}
-              className="mt-6 flex flex-wrap gap-x-6 gap-y-4 sm:mt-8 sm:gap-x-8"
-            >
-              {[
-                { value: "12+", label: "Years Experience" },
-                { value: "80+", label: "Projects Shipped" },
-                { value: "3", label: "Countries Served" },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <p className="font-display text-xl font-bold text-lime-400 sm:text-2xl md:text-3xl">
-                    {stat.value}
-                  </p>
-                  <p className="text-xs uppercase tracking-[0.14em] text-cream/45">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewport}
-              transition={{ delay: 0.55, duration: 0.6, ease: EASE }}
-              className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-cream/10 pt-6 sm:mt-8"
-            >
-              <div>
-                <p className="font-display text-base font-bold italic text-cream sm:text-lg md:text-xl">
-                  {ceo.name}
-                </p>
-                <p className="text-sm text-cream/60">{ceo.role}</p>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                  {ceoSocials.map(({ key, label, href, Icon }) => (
-                    <motion.a
-                      key={key}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${ceo.name} on ${label}`}
-                      title={label}
-                      whileHover={{ scale: 1.1, y: -2 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/25 text-cream transition-colors duration-300 hover:border-lime-400 hover:bg-lime-400 hover:text-black"
-                    >
-                      <Icon size={17} />
-                    </motion.a>
-                  ))}
-              </div>
-            </motion.div>
-          </div>
         </div>
       </section>
 
-      {/* =====================================================
-          TEAM
-===================================================== */}
-
-      <section className="px-5 py-10 pb-14 sm:px-6 md:px-12 md:py-14 md:pb-20">
-        <div className="mx-auto max-w-[1600px]">
-          <SectionLabel>
-            The Team
-          </SectionLabel>
-
-          <RevealText
-            text="The people behind the work"
-            className="mt-4 font-display text-3xl font-bold tracking-tightest text-ink sm:text-5xl md:text-7xl"
-          />
-
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewport}
-            className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 md:mt-10 md:grid-cols-4"
-          >
-            {team.map((m) => (
-              <motion.div
-                key={m.name}
-                variants={gridItem}
-                className="group"
-              >
-                <div className="overflow-hidden rounded-sm">
-                  <img
-                    src={m.image}
-                    alt={`${m.name}, ${m.role}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[3/4] w-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
-                  />
-                </div>
-
-                <p className="mt-3 font-display text-sm font-semibold text-ink sm:mt-4 sm:text-lg">
-                  {m.name}
-                </p>
-
-                <p className="text-xs text-muted sm:text-sm">
-                  {m.role}
-                </p>
-              </motion.div>
+      {/* SERVICES: internal links */}
+      <section className={PAD}>
+        <div className={WRAP}>
+          <h2 className={`${H2} mb-10 text-ink`}>What we do</h2>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((s) => (
+              <a key={s.name} href={s.href} className="group border-t border-ink/10 pt-6">
+                <h3 className="font-display text-xl font-semibold text-ink group-hover:text-[#15462a]">{s.name}</h3>
+                <p className="mt-3 text-sm text-muted sm:text-base">{s.text}</p>
+              </a>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* =====================================================
-          GOOGLE REVIEWS
-          Styled after Google's own review-widget conventions:
-          the "G" mark, amber stars, colored initial avatars,
-          "Local Guide · N reviews" subtext.
-          Swap `googleReviews` for a live Google Places API
-          pull when you wire up a backend/API key.
-===================================================== */}
-
-      <section className="bg-black px-5 py-12 sm:px-6 md:px-12 md:py-20">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-            <div>
-              <SectionLabel dark>
-                Client Feedback
-              </SectionLabel>
-
-              <RevealText
-                text="What clients say on Google"
-                className="mt-4 font-display text-3xl font-bold tracking-tightest text-cream sm:text-4xl md:text-6xl"
-              />
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 0.5, ease: EASE }}
-              className="flex items-center gap-4 rounded-2xl border border-cream/15 bg-cream/[0.04] px-5 py-3 sm:px-6 sm:py-4"
-            >
-              <GoogleGIcon size={26} className="sm:h-[30px] sm:w-[30px]" />
-
-              <div className="h-9 w-px bg-cream/15" />
-
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-display text-2xl font-bold text-cream sm:text-3xl">
-                    4.9
-                  </span>
-                  <StarRating rating={5} size={14} />
-                </div>
-                <p className="mt-0.5 text-xs text-cream/60">
-                  Based on 120+ Google reviews
-                </p>
-              </div>
-            </motion.div>
-          </div>
-
-          {(() => {
-            const anim = buildStepKeyframes(
-              googleReviews.length,
-              REVIEW_STEP,
-              1,
-              0.6
-            );
-            const loopReviews = [...googleReviews, ...googleReviews];
-
-            return (
-              <div className="relative mt-10 overflow-hidden md:mt-12">
-                <motion.div
-                  className="flex gap-4 md:gap-6"
-                  animate={{ x: anim.values }}
-                  transition={{
-                    x: {
-                      duration: anim.duration,
-                      times: anim.times,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    },
-                  }}
-                >
-                  {loopReviews.map((r, i) => (
-                    <motion.div
-                      key={`${r.name}-${i}`}
-                      whileHover={{ y: -6 }}
-                      transition={{ duration: 0.3, ease: EASE }}
-                      style={{ width: REVIEW_CARD_WIDTH }}
-                      className="group flex shrink-0 flex-col rounded-2xl border border-cream/10 bg-cream/[0.03] p-5 transition-colors duration-300 hover:border-lime-400/30 hover:bg-cream/[0.05] sm:p-6"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <div
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-sm font-bold text-black sm:h-11 sm:w-11"
-                            style={{
-                              backgroundColor:
-                                REVIEWER_COLORS[i % REVIEWER_COLORS.length],
-                            }}
-                          >
-                            {r.initial}
-                          </div>
-
-                          <div>
-                            <p className="font-display text-sm font-semibold text-cream">
-                              {r.name}
-                            </p>
-                            <p className="text-xs text-cream/45">
-                              Local Guide · {r.reviewCount}
-                            </p>
-                          </div>
-                        </div>
-
-                        <GoogleGIcon
-                          size={18}
-                          className="mt-0.5 shrink-0 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
-                        />
-                      </div>
-
-                      <div className="mt-4 flex items-center gap-2">
-                        <StarRating rating={r.rating} size={13} />
-                        <span className="text-xs text-cream/40">
-                          {r.date}
-                        </span>
-                      </div>
-
-                      <p className="mt-4 text-sm leading-relaxed text-cream/70">
-                        {r.text}
-                      </p>
-                    </motion.div>
-                  ))}
-                </motion.div>
-
-                {/* edge fades so cards feel like they enter/exit, not just get clipped */}
-                <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-black to-transparent sm:w-16" />
-                <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-black to-transparent sm:w-16" />
-              </div>
-            );
-          })()}
+      {/* WHY */}
+      <section className={`bg-white ${PAD}`}>
+        <div className={WRAP}>
+          <h2 className={`${H2} mb-10 text-ink`}>Why choose Creador</h2>
+          <Cards items={WHY} cols="lg:grid-cols-4" />
         </div>
+      </section>
+
+      {/* VALUES */}
+      <section className={PAD}>
+        <div className={WRAP}>
+          <h2 className={`${H2} mb-10 text-ink`}>What we stand for</h2>
+          <Cards items={VALUES} cols="lg:grid-cols-4" />
+        </div>
+      </section>
+
+      {/* FOUNDER */}
+      <section className={`bg-black ${PAD}`}>
+        <div className={`grid items-center gap-10 md:grid-cols-[0.9fr_1.3fr] md:gap-20 ${WRAP}`}>
+          <motion.img
+            {...reveal}
+            src={CEO_IMG}
+            alt="Shubham Pande, Founder and CEO of Creador Designs"
+            width="800" height="1000" loading="lazy" decoding="async"
+            className="mx-auto aspect-[4/5] h-auto w-full max-w-md rounded-2xl object-cover"
+          />
+          <div>
+            <h2 className={`${H2} text-cream`}>Meet Shubham Pande</h2>
+            <p className="mt-3 text-[#5fbf86]">Founder &amp; CEO</p>
+            {quote && <RevealText text={`"${quote}"`} className="mt-6 font-display text-xl italic text-cream md:text-3xl" />}
+            <div className="mt-6 max-w-2xl space-y-4 leading-relaxed text-cream/70">
+              <p>Shubham Pande turned a love of art into a design agency with a clear purpose: listen closely to clients and deliver work that helps them grow. He holds a Bachelor of Fine Arts degree (2014).</p>
+              <p>He leads as a mentor and motivator. His love of nature and wildlife led him to start World for Nature, a non-profit initiative that rescues animals and runs awareness programmes.</p>
+              <p>His vision: a design team that understands customer needs, creates original work and grows together with its clients.</p>
+            </div>
+            {socials.length > 0 && (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {socials.map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={`${BTN} border border-cream/25 text-cream`}>
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* TEAM (content.js se) */}
+      {team.length > 0 && (
+        <section className={PAD}>
+          <div className={WRAP}>
+            <h2 className={`${H2} mb-10 text-ink`}>The people behind the work</h2>
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
+              {team.map((m) => (
+                <motion.div key={m.name} {...reveal} className="group">
+                  <div className="overflow-hidden rounded-sm">
+                    <img
+                      src={m.image} alt={`${m.name}, ${m.role} at Creador Designs`}
+                      loading="lazy" decoding="async"
+                      className="aspect-[3/4] w-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                    />
+                  </div>
+                  <h3 className="mt-3 font-display font-semibold text-ink">{m.name}</h3>
+                  <p className="text-sm text-muted">{m.role}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <Marquee items={TAPE} reverse />
+
+      {/* CTA */}
+      <section className={`bg-white text-center ${PAD}`}>
+        <h2 className={`${H2} text-ink`}>Let's create your next story together</h2>
+        <a href="/contact/" className={`${BTN} mt-8 bg-black text-white`}>Talk to our team</a>
       </section>
     </div>
   );

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  MessageCircle, Mail, Globe, ChevronDown, ArrowUpRight,
+  MessageCircle, Mail, Globe, ArrowUpRight,
   ChevronsRight, Lightbulb, LayoutTemplate, Rocket, TrendingUp, X,
   Star, Sparkle, Plus,
 } from "lucide-react";
@@ -12,10 +12,9 @@ import { COMPANY } from "../data/content";
 const EASE = [0.22, 1, 0.36, 1];
 
 // ─── Theme ────────────────────────────────────────────────────────────────────
-const LIME = "#84cc16";
-const LIME_MID = "#65a30d";
-const LIME_DARK = "#3f6212";
-const BTN_LIME = "#a3e635"; // same lime as the navbar, used on every button
+const GREEN = "#15462a";       // brand color
+const GREEN_LIGHT = "#2f7d52"; // dark background par dikhne ke liye
+const GREEN_DARK = "#0f3520";
 
 // ─── PROCESS data ─────────────────────────────────────────────────────────────
 const PROCESS = {
@@ -106,9 +105,9 @@ function Stripes({ side }) {
       style={{
         backgroundImage: `repeating-linear-gradient(90deg,
           rgba(0,0,0,0) 0px,
-          ${LIME_DARK} 12px,
-          ${LIME_MID} 22px,
-          ${LIME} 26px,
+          ${GREEN_DARK} 12px,
+          ${GREEN} 22px,
+          ${GREEN_LIGHT} 26px,
           rgba(0,0,0,0) 44px)`,
         WebkitMaskImage: `linear-gradient(${isLeft ? "90deg" : "270deg"}, #000 0%, rgba(0,0,0,0.55) 45%, transparent 100%)`,
         maskImage: `linear-gradient(${isLeft ? "90deg" : "270deg"}, #000 0%, rgba(0,0,0,0.55) 45%, transparent 100%)`,
@@ -143,10 +142,10 @@ function WorkProcess() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewport}
           transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-          className="inline-flex items-center gap-2 rounded-full border border-lime-500/40 bg-black/70 py-1 pl-1 pr-4 text-xs font-medium backdrop-blur sm:text-sm"
-          style={{ boxShadow: "0 0 24px rgba(132,204,22,0.25)", fontFamily: "'Inter', Arial, sans-serif" }}
+          className="inline-flex items-center gap-2 rounded-full border border-[#2f7d52]/60 bg-black/70 py-1 pl-1 pr-4 text-xs font-medium backdrop-blur sm:text-sm"
+          style={{ boxShadow: "0 0 24px rgba(47,125,82,0.35)", fontFamily: "'Inter', Arial, sans-serif" }}
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full text-black sm:h-8 sm:w-8" style={{ background: LIME }}>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full text-white sm:h-8 sm:w-8" style={{ background: GREEN }}>
             <ChevronsRight className="h-4 w-4" strokeWidth={3} />
           </span>
           {PROCESS.badge}
@@ -231,8 +230,8 @@ function WorkProcess() {
                 transition={reduce ? undefined : { duration: 3.4 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}
                 whileHover={reduce ? undefined : { scale: 1.1, rotate: 8 }}
                 style={{
-                  background: `linear-gradient(135deg, ${LIME} 0%, ${LIME_MID} 55%, ${LIME_DARK} 100%)`,
-                  boxShadow: "0 10px 30px -8px rgba(132,204,22,0.55)",
+                  background: `linear-gradient(135deg, ${GREEN_LIGHT} 0%, ${GREEN} 55%, ${GREEN_DARK} 100%)`,
+                  boxShadow: "0 10px 30px -8px rgba(47,125,82,0.65)",
                 }}
               >
                 <Icon className="h-7 w-7 md:h-8 md:w-8" strokeWidth={1.5} />
@@ -245,20 +244,12 @@ function WorkProcess() {
   );
 }
 
-// ─── Popup stats ──────────────────────────────────────────────────────────────
-const POPUP_STATS = [
-  { value: "198+", label: "Projects\nDelivered" },
-  { value: "93%",  label: "Results\nRetained"   },
-  { value: "99+",  label: "Clients\nDelighted"  },
-  { value: "10+",  label: "Partnerships\nForged" },
-];
-
+// ─── Start Project Popup (small, 3 fields) ────────────────────────────────────
 const FIELD =
-  "w-full border-b border-neutral-900/20 bg-transparent pb-3 text-base text-neutral-900 placeholder-neutral-900/40 outline-none transition-colors focus:border-lime-700";
+  "w-full rounded-xl border border-transparent bg-neutral-100 px-4 py-2.5 text-base text-neutral-900 placeholder-neutral-500 outline-none transition-all duration-300 focus:border-[#15462a] focus:bg-white focus:ring-4 focus:ring-[#15462a]/10 sm:text-sm";
 
-// ─── Start Project Popup (responsive: phone / tablet / laptop / desktop) ──────
 function StartProjectPopup({ open, onClose, onContact, onSubmit }) {
-  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", phone: "", message: "" });
   const [sent, setSent] = useState(false);
   const closeRef = useRef(null);
   const lastFocus = useRef(null);
@@ -289,169 +280,112 @@ function StartProjectPopup({ open, onClose, onContact, onSubmit }) {
 
   const waHref = digits(COMPANY?.phone) ? `https://wa.me/${digits(COMPANY.phone)}` : "https://wa.me/";
   const mailHref = `mailto:${COMPANY?.email || "hello@example.com"}`;
+  const links = [
+    { href: waHref, label: "WhatsApp", Icon: MessageCircle },
+    { href: mailHref, label: "Email", Icon: Mail },
+    { href: "/", label: "Website", Icon: Globe },
+    { href: "https://linkedin.com", label: "LinkedIn", Icon: LinkedinIcon },
+  ];
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-5 lg:p-8"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          transition={{ duration: 0.25, ease: EASE }}
+          transition={{ duration: 0.35, ease: EASE }}
         >
-          <motion.button
+          <button
             type="button" aria-label="Close" onClick={onClose} tabIndex={-1}
-            className="absolute inset-0 h-full w-full cursor-default bg-black/70 sm:backdrop-blur-sm"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="absolute inset-0 h-full w-full cursor-default bg-black/60 backdrop-blur-sm"
           />
 
           <motion.div
             role="dialog" aria-modal="true" aria-label="Start a project"
-            initial={{ opacity: 0, y: 40, scale: 0.97 }}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.98 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="relative w-full max-w-5xl overflow-hidden rounded-t-[26px] shadow-2xl sm:rounded-3xl"
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 240, damping: 26 }}
+            className="relative max-h-[92dvh] w-full max-w-sm overflow-y-auto rounded-3xl bg-white shadow-2xl"
           >
             <button
               ref={closeRef} type="button" onClick={onClose} aria-label="Close popup"
-              className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white text-neutral-900 shadow-lg ring-1 ring-black/10 transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-500 sm:right-4 sm:top-4"
+              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition-transform duration-300 hover:rotate-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
               <X className="h-4 w-4" />
             </button>
 
-            {/* mobile: whole dialog scrolls · tablet/desktop: each column scrolls */}
-            <div className="grid max-h-[94dvh] grid-cols-1 overflow-y-auto overscroll-contain md:max-h-[90dvh] md:grid-cols-[0.95fr_1.05fr] md:overflow-hidden">
-              {/* Left */}
-              <div
-                className="relative flex flex-col justify-between gap-7 p-5 pt-7 text-cream sm:gap-8 sm:p-8 md:max-h-[90dvh] md:overflow-y-auto md:p-9 lg:p-12"
-                style={{ background: "radial-gradient(120% 100% at 0% 0%, #000 0%, #000 35%, #163a06 68%, #4d7c0f 100%)" }}
-              >
-                <div>
-                  <h2 className="pr-12 font-display text-[1.75rem] font-medium leading-[1.05] tracking-tight min-[400px]:text-3xl sm:text-4xl md:pr-0 lg:text-5xl xl:text-6xl">
-                    You Dream It,<br /><span className="font-bold italic">We Build It</span>
-                  </h2>
-                  <p className="mt-4 text-sm text-cream/70 sm:mt-7 sm:text-base">Connect quickly with:</p>
-                  <div className="mt-3 flex flex-wrap items-center gap-3">
-                    {[
-                      { href: waHref, label: "WhatsApp", Icon: MessageCircle },
-                      { href: mailHref, label: "Email", Icon: Mail },
-                      { href: "/", label: "Website", Icon: Globe },
-                    ].map(({ href, label, Icon }) => (
-                      <a
-                        key={label} href={href} aria-label={label}
-                        target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer"
-                        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-cream transition-colors hover:bg-lime-400 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
-                      >
-                        <Icon className="h-4 w-4" />
-                      </a>
-                    ))}
-                    <a
-                      href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"
-                      className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-cream transition-colors hover:bg-lime-400 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime-400"
-                    >
-                      <LinkedinIcon className="h-4 w-4" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* stats are hidden on very short landscape phones so the form stays reachable */}
-                <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 sm:gap-x-4 md:grid-cols-2 md:gap-y-7 lg:gap-x-8 lg:gap-y-8 [@media(max-height:480px)]:hidden">
-                  {POPUP_STATS.map((s) => (
-                    <div key={s.value}>
-                      <span className="font-display text-2xl font-black italic tracking-tight text-cream sm:text-3xl lg:text-4xl">{s.value}</span>
-                      <p className="mt-1 whitespace-pre-line text-xs leading-snug text-cream/75 sm:text-sm lg:text-base">{s.label}</p>
-                    </div>
-                  ))}
-                </div>
+            {/* top: heading + quick links */}
+            <div className="px-6 pb-5 pt-6 text-white" style={{ background: `linear-gradient(135deg, ${GREEN_DARK}, ${GREEN})` }}>
+              <h2 className="pr-10 font-display text-2xl font-medium leading-tight tracking-tight">
+                You Dream It, <span className="font-bold italic">We Build It</span>
+              </h2>
+              <div className="mt-4 flex gap-2">
+                {links.map(({ href, label, Icon }) => (
+                  <a
+                    key={label} href={href} aria-label={label}
+                    target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white hover:text-[#15462a]"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
               </div>
+            </div>
 
-              {/* Right */}
-              <div className="relative bg-white p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 md:max-h-[90dvh] md:overflow-y-auto md:p-9 lg:p-12">
-                <AnimatePresence mode="wait" initial={false}>
-                  {!sent ? (
-                    <motion.div
-                      key="form"
-                      initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}
-                      transition={{ duration: 0.3, ease: EASE }}
+            {/* bottom: form */}
+            <div className="p-6">
+              <AnimatePresence mode="wait" initial={false}>
+                {!sent ? (
+                  <motion.form
+                    key="form" onSubmit={handleSubmit} className="space-y-3"
+                    initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3, ease: EASE }}
+                  >
+                    <input name="name" type="text" required autoComplete="name" aria-label="Your name"
+                      value={form.name} onChange={handleChange} placeholder="Your name" className={FIELD} />
+                    <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" aria-label="Phone number"
+                      value={form.phone} onChange={handleChange} placeholder="Phone number" className={FIELD} />
+                    <textarea name="message" rows={2} aria-label="Project details"
+                      value={form.message} onChange={handleChange} placeholder="Your project (optional)"
+                      className={`${FIELD} resize-none`} />
+
+                    <motion.button
+                      type="submit" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+                      className="flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15462a]"
+                      style={{ background: GREEN }}
                     >
-                      <h3 className="font-display text-[1.6rem] font-medium leading-[1.15] tracking-tight text-neutral-900 sm:text-3xl lg:text-4xl">
-                        Got The Vision?<span className="font-bold"> We've Got</span><br /><span className="font-bold">The Expertise.</span>
-                      </h3>
+                      Submit <ArrowUpRight className="h-4 w-4" />
+                    </motion.button>
 
-                      <form onSubmit={handleSubmit} className="mt-7 space-y-5 sm:mt-9 sm:space-y-6">
-                        <div>
-                          <label htmlFor="popup-name" className="sr-only">Your full name</label>
-                          <input id="popup-name" name="name" type="text" required autoComplete="name"
-                            value={form.name} onChange={handleChange} placeholder="Your full name" className={FIELD} />
-                        </div>
-                        <div>
-                          <label htmlFor="popup-email" className="sr-only">Your email</label>
-                          <input id="popup-email" name="email" type="email" required autoComplete="email" inputMode="email"
-                            value={form.email} onChange={handleChange} placeholder="Your email" className={FIELD} />
-                        </div>
-                        <div className="flex items-end gap-3 border-b border-neutral-900/20 pb-3 transition-colors focus-within:border-lime-700">
-                          <span className="flex shrink-0 items-center gap-1 text-base text-neutral-900/70" aria-hidden="true">
-                            <span className="text-lg leading-none">🇮🇳</span>
-                            <ChevronDown className="h-3.5 w-3.5" />
-                          </span>
-                          <label htmlFor="popup-phone" className="sr-only">Your phone number</label>
-                          <input id="popup-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel"
-                            value={form.phone} onChange={handleChange} placeholder="Your phone number"
-                            className="w-full min-w-0 bg-transparent text-base text-neutral-900 placeholder-neutral-900/40 outline-none" />
-                        </div>
-                        <div>
-                          <label htmlFor="popup-message" className="sr-only">Project details</label>
-                          <textarea id="popup-message" name="message" rows={2} value={form.message}
-                            onChange={handleChange} placeholder="Tell us a little about your vision…"
-                            className={`${FIELD} resize-none`} />
-                        </div>
-
-                        <motion.button
-                          type="submit" whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.98 }}
-                          className="mt-2 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-bold uppercase tracking-[0.12em] text-black shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-                          style={{ background: BTN_LIME }}
-                        >
-                          Submit <ArrowUpRight className="h-4 w-4" />
-                        </motion.button>
-                      </form>
-
-                      {onContact && (
-                        <button
-                          type="button" onClick={() => { onClose(); onContact(); }}
-                          className="mt-5 min-h-[44px] w-full text-center text-xs text-neutral-900/50 underline-offset-2 hover:text-lime-700 hover:underline sm:text-sm"
-                        >
-                          Or open the full contact page →
-                        </button>
-                      )}
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="sent"
-                      initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.4, ease: EASE }}
-                      className="flex min-h-[300px] flex-col items-center justify-center text-center sm:min-h-[420px]"
-                    >
-                      <motion.span
-                        initial={{ scale: 0 }} animate={{ scale: 1 }}
-                        transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.1 }}
-                        className="flex h-16 w-16 items-center justify-center rounded-full font-display text-3xl text-black"
-                        style={{ background: BTN_LIME }}
-                      >
-                        ✓
-                      </motion.span>
-                      <h3 className="mt-5 font-display text-2xl font-bold text-neutral-900">Message sent</h3>
-                      <p className="mt-2 max-w-xs text-sm text-neutral-900/60">Thanks — we'll be in touch shortly.</p>
+                    {onContact && (
                       <button
-                        type="button" onClick={onClose}
-                        className="mt-6 min-h-[44px] rounded-full px-7 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-105"
-                        style={{ background: BTN_LIME }}
+                        type="button" onClick={() => { onClose(); onContact(); }}
+                        className="w-full text-center text-xs text-neutral-500 underline-offset-2 hover:text-[#15462a] hover:underline"
                       >
-                        Close
+                        Or open the full contact page
                       </button>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                    )}
+                  </motion.form>
+                ) : (
+                  <motion.div
+                    key="sent" className="flex flex-col items-center py-6 text-center"
+                    initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.4, ease: EASE }}
+                  >
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full text-2xl text-white" style={{ background: GREEN }}>✓</span>
+                    <h3 className="mt-4 font-display text-xl font-bold text-neutral-900">Message sent</h3>
+                    <p className="mt-1 text-sm text-neutral-600">Thanks, we'll be in touch shortly.</p>
+                    <button
+                      type="button" onClick={onClose}
+                      className="mt-5 rounded-full px-6 py-2 text-sm font-semibold text-white"
+                      style={{ background: GREEN }}
+                    >
+                      Close
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </motion.div>
         </motion.div>
@@ -521,7 +455,7 @@ function WhyChooseUs() {
     <div className="wcu">
       <style>{`
         .wcu { font-family: 'Space Grotesk', 'Inter', Arial, sans-serif; }
-        .wcu-btn:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; }
+        .wcu-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
       `}</style>
 
       <span className="text-[11px] uppercase tracking-[0.04em] text-neutral-500">Why choose us</span>
@@ -635,12 +569,12 @@ function WhyChooseUs() {
 
               <div className="relative mt-auto space-y-2 pt-6">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-neutral-900 text-[10px] font-semibold" style={{ color: BTN_LIME }}>C</span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-semibold text-white" style={{ background: GREEN }}>C</span>
                   <span className="rounded-full bg-neutral-900 px-3 py-1.5 text-[10px] text-white">Hey There!</span>
                 </div>
                 <div className="flex items-center justify-end gap-2">
                   <span className="rounded-full bg-neutral-900 px-3 py-1.5 text-[10px] text-white">How can i help you?</span>
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-black" style={{ background: BTN_LIME }}>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-white" style={{ background: GREEN }}>
                     <Plus className="h-3 w-3" strokeWidth={2.5} />
                   </span>
                 </div>
@@ -653,7 +587,7 @@ function WhyChooseUs() {
               className="relative flex min-h-[200px] items-center justify-center overflow-hidden rounded-[22px] p-5 text-center sm:p-6"
               style={{
                 background:
-                  "radial-gradient(90% 90% at 15% 110%, rgba(163,230,53,0.35), rgba(163,230,53,0) 60%), linear-gradient(135deg,#1b1e1d 0%,#3b403e 100%)",
+                  "radial-gradient(90% 90% at 15% 110%, rgba(47,125,82,0.55), rgba(47,125,82,0) 60%), linear-gradient(135deg,#1b1e1d 0%,#3b403e 100%)",
               }}
             >
               <span aria-hidden="true" className="absolute -left-10 top-6 h-40 w-40 rounded-full border border-white/10" />
@@ -694,17 +628,17 @@ function WhyChooseUs() {
           <svg aria-hidden="true" viewBox="0 0 400 300" className="pointer-events-none absolute bottom-0 left-0 h-auto w-full">
             <defs>
               <radialGradient id="wcuGlow" cx="70%" cy="70%" r="60%">
-                <stop offset="0%" stopColor="#a3e635" stopOpacity="0.4" />
-                <stop offset="100%" stopColor="#a3e635" stopOpacity="0" />
+                <stop offset="0%" stopColor={GREEN_LIGHT} stopOpacity="0.55" />
+                <stop offset="100%" stopColor={GREEN_LIGHT} stopOpacity="0" />
               </radialGradient>
             </defs>
             <rect width="400" height="300" fill="url(#wcuGlow)" />
             {[50, 90, 130, 170].map((r) => (
               <circle key={r} cx="285" cy="215" r={r} fill="none" stroke="rgba(255,255,255,0.13)" />
             ))}
-            <circle cx="285" cy="215" r="20" fill="#a3e635" />
+            <circle cx="285" cy="215" r="20" fill={GREEN_LIGHT} />
             <circle cx="170" cy="120" r="5" fill="#fff" opacity="0.8" />
-            <circle cx="378" cy="150" r="4" fill="#a3e635" />
+            <circle cx="378" cy="150" r="4" fill={GREEN_LIGHT} />
           </svg>
 
           <div className="relative z-10">
@@ -719,11 +653,11 @@ function WhyChooseUs() {
 
             <Link
               to="/projects"
-              className="wcu-btn group mt-8 inline-flex items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[12px] font-medium uppercase tracking-wide text-black transition-transform hover:scale-[1.03]"
-              style={{ background: BTN_LIME }}
+              className="wcu-btn group mt-8 inline-flex items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[12px] font-medium uppercase tracking-wide text-white ring-1 ring-white/20 transition-transform hover:scale-[1.03]"
+              style={{ background: GREEN }}
             >
               View all projects
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black" style={{ color: BTN_LIME }}>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white" style={{ color: GREEN }}>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
               </span>
             </Link>

@@ -7,28 +7,27 @@ import {
   useTransform,
 } from "framer-motion";
 
-/* ------------------------------------------------------------------ */
-/*  Theme + editable content                                           */
-/* ------------------------------------------------------------------ */
-const INK = "#1c1f23";
-const STAR = "#FBBC04"; // Google star yellow
-// Replace with your real Google review link (Google Business Profile -> "Get more reviews")
+/* ---------------- Theme + editable content ---------------- */
+const GREEN = "#15462a"; // brand color
+const STAR = "#FBBC04";
+// Sirf tab true karo jab neeche ke REVIEWS aapke asli Google reviews hon
+const SHOW_GOOGLE = false;
+// Replace with your real Google review link
 const GOOGLE_REVIEWS_URL = "https://www.google.com/maps";
 const GOOGLE_FONT = "'Roboto','Inter',Arial,sans-serif";
 const LOGO_COLOR = "#26262e";
 const EASE = [0.22, 1, 0.36, 1];
 const VIEW = { once: true, amount: 0.25 };
 
-/* Pinned horizontal scroll is used from this width up (desktop / laptop).
-   Below it, the normal carousel + stacked clients section is used. */
-const PIN_QUERY = "(min-width: 1024px) and (min-height: 680px)";
+/* Pinned slide animation: desktop + laptop */
+const PIN_QUERY = "(min-width: 1024px)";
 
+/* SAMPLE DATA: live karne se pehle asli client reviews se badlo */
 const REVIEWS = [
   {
     name: "Sarah Mitchell",
     role: "Creative Director",
     date: "2 weeks ago",
-    title: "We couldn’t be happier with the outcome!",
     quote:
       "Working with your company was an absolute pleasure! Their design team brought our vision to life with precision and creativity. We couldn’t be happier with the results.",
     avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80",
@@ -37,7 +36,6 @@ const REVIEWS = [
     name: "David Chen",
     role: "Founder",
     date: "a month ago",
-    title: "Professional, fast and incredibly talented",
     quote:
       "They took our vague ideas and turned them into a packaging system our whole team is proud to ship. Communication was clear at every single step of the project.",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
@@ -46,7 +44,6 @@ const REVIEWS = [
     name: "Elena Rodriguez",
     role: "Product Manager",
     date: "a month ago",
-    title: "Quality delivered ahead of schedule",
     quote:
       "Exceptional design quality delivered before the deadline. Their work gave our product the polish it needed to compete with brands twice our size.",
     avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&q=80",
@@ -55,7 +52,6 @@ const REVIEWS = [
     name: "James Okafor",
     role: "CEO",
     date: "2 months ago",
-    title: "A seamless process from brief to launch",
     quote:
       "From the initial brief to launch, everything was smooth. Our new identity has opened doors with clients we never thought we could reach before.",
     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
@@ -64,7 +60,6 @@ const REVIEWS = [
     name: "Mei Lin",
     role: "Brand Lead",
     date: "3 months ago",
-    title: "Rebrand that scales everywhere",
     quote:
       "They brought a rigour and aesthetic depth to our rebrand that we struggled to find elsewhere. The result looks beautiful across every channel we use.",
     avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80",
@@ -73,18 +68,13 @@ const REVIEWS = [
     name: "Ava Silver",
     role: "Co-founder",
     date: "4 months ago",
-    title: "Blown away by the talent. Five stars!",
     quote:
       "I was blown away by the professionalism and talent of your company. They exceeded our expectations with innovative designs and a very quick turnaround.",
     avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&q=80",
   },
 ];
 
-/* ------------------------------------------------------------------ */
-/*  Hooks                                                              */
-/* ------------------------------------------------------------------ */
-
-/* true when the pinned horizontal-scroll layout should be used */
+/* ---------------- Hooks ---------------- */
 function usePinnedLayout() {
   const get = () =>
     typeof window !== "undefined" &&
@@ -109,18 +99,14 @@ function usePinnedLayout() {
   return pinned;
 }
 
-/* ------------------------------------------------------------------ */
-/*  Motion helpers                                                     */
-/* ------------------------------------------------------------------ */
-
+/* ---------------- Headings ---------------- */
 const SERIF = {
   fontFamily: "'Playfair Display','Times New Roman',serif",
   fontStyle: "italic",
   fontWeight: 400,
+  color: GREEN,
 };
 
-/* Small pill label — same as the Pricing section */
-const PILL_LIME = "#65a30d";
 function Pill({ children }) {
   const reduce = useReducedMotion();
   return (
@@ -132,7 +118,7 @@ function Pill({ children }) {
       className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-2 pr-4 text-sm font-medium text-ink"
       style={{ boxShadow: "0 2px 14px rgba(0,0,0,0.08)", fontFamily: "'Inter', Arial, sans-serif" }}
     >
-      <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ background: PILL_LIME }}>
+      <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ background: GREEN }}>
         <span className="h-1.5 w-1.5 rounded-full bg-white" />
       </span>
       {children}
@@ -140,19 +126,14 @@ function Pill({ children }) {
   );
 }
 
-/* Editable heading content (last word of the heading is italic serif, like Pricing) */
 const TESTIMONIALS = {
   id: "testimonials-heading",
   label: "Testimonials",
   heading: "Loved by our clients",
   sub: "Real reviews from the teams and founders we’ve built with.",
 };
-const CLIENTS = {
-  label: "Clients",
-  heading: "Trusted by leading brands",
-};
+const CLIENTS = { label: "Clients", heading: "Trusted by leading brands" };
 
-/* Same header structure as the Pricing section */
 function SectionHeading({ id, label, heading, sub, children }) {
   const words = String(heading || "").trim().split(/\s+/);
   const last = words.pop();
@@ -161,7 +142,6 @@ function SectionHeading({ id, label, heading, sub, children }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
       <Pill>{label}</Pill>
-
       <motion.h2
         id={id}
         initial={{ opacity: 0, y: 24 }}
@@ -175,7 +155,6 @@ function SectionHeading({ id, label, heading, sub, children }) {
         {head ? " " : ""}
         <span style={SERIF}>{last}</span>
       </motion.h2>
-
       {sub && (
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -188,13 +167,12 @@ function SectionHeading({ id, label, heading, sub, children }) {
           {sub}
         </motion.p>
       )}
-
       {children}
     </div>
   );
 }
 
-/* Card + children variants (staggered entrance) */
+/* ---------------- Variants ---------------- */
 const cardV = {
   hidden: { opacity: 0, y: 48 },
   visible: {
@@ -207,10 +185,7 @@ const itemV = {
   hidden: { opacity: 0, y: 18 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
-const starsV = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-};
+const starsV = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
 const starV = {
   hidden: { opacity: 0, scale: 0, rotate: -60 },
   visible: {
@@ -221,27 +196,19 @@ const starV = {
   },
 };
 
-/* ------------------------------------------------------------------ */
-/*  Small pieces                                                       */
-/* ------------------------------------------------------------------ */
+/* ---------------- Small pieces ---------------- */
 const Star = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={STAR} aria-hidden="true">
     <path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3 1.7 9.3l7.2-.9L12 1.8z" />
   </svg>
 );
 
-const ArrowLeft = () => (
+const Arrow = ({ d }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M20 12H4M10 6l-6 6 6 6" />
-  </svg>
-);
-const ArrowRight = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M4 12h16M14 6l6 6-6 6" />
+    <path d={d} />
   </svg>
 );
 
-/* Official Google "G" mark */
 function GoogleG({ size = 22 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-label="Google" role="img" className="shrink-0">
@@ -280,7 +247,6 @@ function Avatar({ src, name }) {
   );
 }
 
-/* Google-style rating summary pill */
 function GoogleBadge() {
   const reduce = useReducedMotion();
   return (
@@ -311,9 +277,6 @@ function GoogleBadge() {
 
 function ReviewCard({ r }) {
   const reduce = useReducedMotion();
-  const sizing =
-    "shrink-0 basis-[88%] snap-start sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]";
-
   return (
     <motion.article
       variants={cardV}
@@ -321,24 +284,20 @@ function ReviewCard({ r }) {
       whileInView="visible"
       viewport={VIEW}
       whileHover={
-        reduce
-          ? undefined
-          : { y: -6, transition: { type: "spring", stiffness: 300, damping: 22 } }
+        reduce ? undefined : { y: -6, transition: { type: "spring", stiffness: 300, damping: 22 } }
       }
-      className={`group relative flex flex-col rounded-2xl border border-[#dadce0] bg-white p-5 text-left transition-shadow duration-300 hover:shadow-[0_10px_28px_-10px_rgba(60,64,67,0.35)] sm:p-6 ${sizing}`}
+      className="group relative flex shrink-0 basis-[88%] snap-start flex-col rounded-2xl border border-[#dadce0] bg-white p-5 text-left transition-shadow duration-300 hover:shadow-[0_10px_28px_-10px_rgba(60,64,67,0.35)] sm:basis-[calc((100%-1.5rem)/2)] sm:p-6 lg:basis-[calc((100%-3rem)/3)]"
       style={{ fontFamily: GOOGLE_FONT }}
     >
-      {/* reviewer row */}
       <motion.div variants={itemV} className="flex items-start gap-3">
         <Avatar src={r.avatar} name={r.name} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-medium leading-5 text-[#202124]">{r.name}</p>
           <p className="truncate text-[13px] leading-5 text-[#70757a]">{r.role}</p>
         </div>
-        <GoogleG size={22} />
+        {SHOW_GOOGLE && <GoogleG size={22} />}
       </motion.div>
 
-      {/* stars + date */}
       <motion.div
         variants={starsV}
         className="mt-4 flex items-center gap-2"
@@ -357,28 +316,24 @@ function ReviewCard({ r }) {
         </motion.span>
       </motion.div>
 
-      {/* review text */}
       <motion.p variants={itemV} className="mt-3 text-[15px] leading-[1.6] text-[#3c4043]">
         {r.quote}
       </motion.p>
 
-      {/* source */}
-      <motion.div
-        variants={itemV}
-        className="mt-auto flex items-center gap-1.5 pt-5 text-[12px] text-[#70757a]"
-      >
-        <GoogleG size={14} />
-        Posted on Google
-      </motion.div>
+      {SHOW_GOOGLE && (
+        <motion.div
+          variants={itemV}
+          className="mt-auto flex items-center gap-1.5 pt-5 text-[12px] text-[#70757a]"
+        >
+          <GoogleG size={14} />
+          Posted on Google
+        </motion.div>
+      )}
     </motion.article>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Reviews carousel (mobile + tablet)                                 */
-/*  - native scroll-snap (touch / trackpad), arrows, mouse drag        */
-/*  - gentle autoplay that pauses on hover / interaction               */
-/* ------------------------------------------------------------------ */
+/* ---------------- Reviews carousel ---------------- */
 function ClientReviews() {
   const trackRef = useRef(null);
   const [pos, setPos] = useState({ index: 0, max: Math.max(0, REVIEWS.length - 1) });
@@ -406,8 +361,7 @@ function ClientReviews() {
   const goTo = useCallback((i) => {
     const t = trackRef.current;
     if (!t) return;
-    const { max } = posRef.current;
-    const clamped = Math.min(max, Math.max(0, i));
+    const clamped = Math.min(posRef.current.max, Math.max(0, i));
     t.scrollTo({ left: clamped * stepRef.current, behavior: "smooth" });
   }, []);
 
@@ -417,15 +371,13 @@ function ClientReviews() {
 
   useEffect(() => {
     measure();
-    const onResize = () => measure();
-    window.addEventListener("resize", onResize);
+    window.addEventListener("resize", measure);
     return () => {
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("resize", measure);
       cancelAnimationFrame(raf.current);
     };
   }, [measure]);
 
-  // autoplay
   useEffect(() => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => {
@@ -441,7 +393,6 @@ function ClientReviews() {
     raf.current = requestAnimationFrame(measure);
   };
 
-  /* mouse drag (touch uses native scrolling) */
   const onPointerDown = (e) => {
     if (e.pointerType !== "mouse" || e.button !== 0) return;
     const t = trackRef.current;
@@ -464,21 +415,16 @@ function ClientReviews() {
   };
 
   const onKeyDown = (e) => {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      bump();
-      goTo(posRef.current.index + 1);
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      bump();
-      goTo(posRef.current.index - 1);
-    }
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    bump();
+    goTo(posRef.current.index + (e.key === "ArrowRight" ? 1 : -1));
   };
 
   const { index, max } = pos;
 
   const btn =
-    "group flex h-[46px] w-[46px] items-center justify-center rounded-full bg-black text-white transition-all duration-300 hover:scale-105 hover:bg-[#c5f015] hover:text-black active:scale-95 disabled:cursor-not-allowed disabled:bg-neutral-600 disabled:text-white disabled:hover:scale-100 disabled:hover:bg-neutral-600 sm:h-[50px] sm:w-[50px]";
+    "group flex h-[46px] w-[46px] items-center justify-center rounded-full bg-black text-white transition-all duration-300 hover:scale-105 hover:bg-[#15462a] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:bg-neutral-600 disabled:text-white disabled:hover:scale-100 disabled:hover:bg-neutral-600 sm:h-[50px] sm:w-[50px]";
 
   return (
     <section
@@ -490,9 +436,11 @@ function ClientReviews() {
       <div className="mx-auto max-w-[1600px]">
         <div className="mb-8 md:mb-10">
           <SectionHeading {...TESTIMONIALS}>
-            <div className="mt-6">
-              <GoogleBadge />
-            </div>
+            {SHOW_GOOGLE && (
+              <div className="mt-6">
+                <GoogleBadge />
+              </div>
+            )}
           </SectionHeading>
         </div>
 
@@ -508,7 +456,7 @@ function ClientReviews() {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           onTouchStart={bump}
-          className="flex cursor-grab touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-6 pt-0 outline-none [-ms-overflow-style:none] [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-lime-700/40 active:cursor-grabbing sm:gap-6 [&::-webkit-scrollbar]:hidden"
+          className="flex cursor-grab touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-6 pt-0 outline-none [-ms-overflow-style:none] [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-[#15462a]/40 active:cursor-grabbing sm:gap-6 [&::-webkit-scrollbar]:hidden"
           style={{ WebkitOverflowScrolling: "touch" }}
         >
           {REVIEWS.map((r) => (
@@ -516,7 +464,6 @@ function ClientReviews() {
           ))}
         </div>
 
-        {/* controls */}
         <div className="mt-2 flex items-center justify-center gap-5 md:mt-3">
           <button
             type="button"
@@ -528,9 +475,7 @@ function ClientReviews() {
             }}
             className={btn}
           >
-            <span className="transition-transform duration-300 group-enabled:group-hover:-translate-x-0.5">
-              <ArrowLeft />
-            </span>
+            <Arrow d="M20 12H4M10 6l-6 6 6 6" />
           </button>
 
           <div className="flex min-w-[5rem] flex-col items-center gap-2">
@@ -542,7 +487,8 @@ function ClientReviews() {
             </span>
             <span className="relative h-[2px] w-20 overflow-hidden rounded-full bg-neutral-200 sm:w-28">
               <motion.span
-                className="absolute inset-y-0 left-0 w-full origin-left bg-ink"
+                className="absolute inset-y-0 left-0 w-full origin-left"
+                style={{ background: GREEN }}
                 initial={false}
                 animate={{ scaleX: (index + 1) / (max + 1) }}
                 transition={{ duration: 0.6, ease: EASE }}
@@ -560,9 +506,7 @@ function ClientReviews() {
             }}
             className={btn}
           >
-            <span className="transition-transform duration-300 group-enabled:group-hover:translate-x-0.5">
-              <ArrowRight />
-            </span>
+            <Arrow d="M4 12h16M14 6l6 6-6 6" />
           </button>
         </div>
       </div>
@@ -570,11 +514,7 @@ function ClientReviews() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Client logos (logo images only)                                    */
-/*  Each logo is an inline SVG so it works out of the box.             */
-/*  To use your own files, replace `svg` with `src: "/logos/x.svg"`.   */
-/* ------------------------------------------------------------------ */
+/* ---------------- Client logos ---------------- */
 const common = { fill: "none", stroke: "currentColor", strokeLinecap: "round", strokeLinejoin: "round" };
 
 const LOGOS = [
@@ -667,19 +607,12 @@ const LOGOS = [
 function Logo({ logo }) {
   return (
     <span
-      className="group/logo flex shrink-0 items-center justify-center px-7 opacity-60 transition-all duration-500 ease-out hover:scale-110 hover:opacity-100 sm:px-12 md:px-16"
+      className="flex shrink-0 items-center justify-center px-7 opacity-60 transition-all duration-500 ease-out hover:scale-110 hover:opacity-100 sm:px-12 md:px-16"
       style={{ color: LOGO_COLOR }}
       title={logo.name}
     >
       {logo.src ? (
-        <img
-          src={logo.src}
-          alt={logo.name}
-          loading="lazy"
-          decoding="async"
-          draggable="false"
-          className="h-8 w-auto sm:h-11 md:h-12"
-        />
+        <img src={logo.src} alt={logo.name} loading="lazy" decoding="async" draggable="false" className="h-8 w-auto sm:h-11 md:h-12" />
       ) : (
         <span className="block h-8 w-auto sm:h-11 md:h-12 [&>svg]:h-full [&>svg]:w-auto">{logo.svg}</span>
       )}
@@ -692,7 +625,6 @@ function LogoRow({ logos, direction = "left", duration = 40 }) {
     <div className="group/row relative overflow-hidden py-3 sm:py-5">
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent sm:w-32" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white to-transparent sm:w-32" />
-
       <div
         className="logo-track flex w-max items-center group-hover/row:[animation-play-state:paused]"
         style={{
@@ -700,7 +632,6 @@ function LogoRow({ logos, direction = "left", duration = 40 }) {
           animationDuration: `${duration}s`,
         }}
       >
-        {/* same set twice -> translateX(-50%) loops seamlessly */}
         {[0, 1].map((n) => (
           <div key={n} className="flex shrink-0 items-center" aria-hidden={n === 1}>
             {logos.map((l) => (
@@ -713,7 +644,6 @@ function LogoRow({ logos, direction = "left", duration = 40 }) {
   );
 }
 
-/* Heading + two logo rows (shared by stacked + pinned layouts) */
 function ClientsContent() {
   const reduce = useReducedMotion();
   const reversed = [...LOGOS].reverse();
@@ -722,7 +652,6 @@ function ClientsContent() {
       <div className="mb-6 px-4 sm:px-6 md:mb-10">
         <SectionHeading {...CLIENTS} />
       </div>
-
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -736,36 +665,47 @@ function ClientsContent() {
   );
 }
 
-/* Stacked version (mobile + tablet) */
 function ClientMarquee() {
   return (
-    <section
-      aria-label="Our clients"
-      className="overflow-hidden bg-white pb-14 pt-2 md:pb-20"
-    >
+    <section aria-label="Our clients" className="overflow-hidden bg-white pb-14 pt-2 md:pb-20">
       <ClientsContent />
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Pinned "slide-over" (desktop / laptop)                             */
-/*                                                                     */
-/*  1. Testimonials stay exactly as they are and get pinned on screen. */
-/*  2. As you keep scrolling, the Clients section slides in from the   */
-/*     RIGHT and covers the testimonials (which softly scale back).    */
-/*  3. When Clients is fully shown the stage unpins and the next       */
-/*     section continues with normal vertical scrolling.               */
-/* ------------------------------------------------------------------ */
+/* ---------------- Pinned slide-over (desktop + laptop) ---------------- */
+
+/* shrinks content that is taller than the screen */
+function FitToScreen({ children }) {
+  const ref = useRef(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const el = ref.current;
+    const fit = () => setScale(Math.min(1, window.innerHeight / el.offsetHeight));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    window.addEventListener("resize", fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className="w-full shrink-0" style={{ transform: `scale(${scale})` }}>
+      {children}
+    </div>
+  );
+}
+
 function PinnedStack() {
   const wrapRef = useRef(null);
-
   const { scrollYProgress } = useScroll({
     target: wrapRef,
     offset: ["start start", "end end"],
   });
-
-  // smooth the wheel steps so the slide feels fluid
   const smooth = useSpring(scrollYProgress, {
     stiffness: 110,
     damping: 30,
@@ -773,10 +713,6 @@ function PinnedStack() {
     restDelta: 0.0005,
   });
 
-  // 0 - 12%   : testimonials sit pinned
-  // 12 - 70%  : clients slide in from the right until they fill the screen
-  // 70 - 100% : clients stay fully on screen (hold), THEN the page unpins
-  //             and the next section scrolls in vertically
   const clientsX = useTransform(smooth, [0.12, 0.7], ["100%", "0%"]);
   const baseScale = useTransform(smooth, [0.12, 0.7], [1, 0.94]);
   const baseOpacity = useTransform(smooth, [0.12, 0.7], [1, 0.35]);
@@ -787,31 +723,29 @@ function PinnedStack() {
   return (
     <div ref={wrapRef} className="relative bg-white" style={{ height: "300vh" }}>
       <div className="sticky top-0 h-screen overflow-hidden bg-white">
-        {/* base layer: testimonials, unchanged */}
         <motion.div
           style={{ scale: baseScale, opacity: baseOpacity }}
           className="flex h-full origin-center items-center will-change-transform"
         >
-          <div className="w-full">
+          <FitToScreen>
             <ClientReviews />
-          </div>
+          </FitToScreen>
         </motion.div>
 
-        {/* top layer: clients, slides in from the right */}
         <motion.div
           style={{ x: clientsX, boxShadow: edgeShadow }}
           className="absolute inset-0 z-10 flex flex-col justify-center overflow-hidden rounded-l-[2rem] border-l border-neutral-200 bg-white will-change-transform"
         >
-          <ClientsContent />
+          <FitToScreen>
+            <ClientsContent />
+          </FitToScreen>
         </motion.div>
       </div>
     </div>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Root                                                               */
-/* ------------------------------------------------------------------ */
+/* ---------------- Root ---------------- */
 export default function Testimonials() {
   const pinned = usePinnedLayout();
 
@@ -824,8 +758,8 @@ export default function Testimonials() {
           will-change: transform;
           backface-visibility: hidden;
         }
-        @keyframes logosLeft  { from { transform: translate3d(0,0,0); }     to { transform: translate3d(-50%,0,0); } }
-        @keyframes logosRight { from { transform: translate3d(-50%,0,0); }  to { transform: translate3d(0,0,0); } }
+        @keyframes logosLeft  { from { transform: translate3d(0,0,0); }    to { transform: translate3d(-50%,0,0); } }
+        @keyframes logosRight { from { transform: translate3d(-50%,0,0); } to { transform: translate3d(0,0,0); } }
 
         @media (prefers-reduced-motion: reduce) {
           .logo-track { animation: none !important; }
@@ -842,4 +776,4 @@ export default function Testimonials() {
       )}
     </>
   );
-}  
+}
